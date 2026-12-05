@@ -1,0 +1,13 @@
+{% comment %}
+  project-hero: PROTECTED. The full-width header image of a project page,
+  with the parallax effect. Its output must stay exactly as on the old site
+  (AUDIT.md section 3): same id, class and markup. Do not restyle it.
+
+  The inline style is the one documented exception to the "no inline styles"
+  rule: the image comes from each page's `header-image` front matter.
+
+  Parameters: none (reads page.header-image).
+  Usage: {% include project-hero.html %}  (only in _layouts/project.html)
+{% endcomment %}
+<div id="project-hero" class="project-hero-image" style="background-image: url('{{ page.header-image | relative_url }}');">
+</div>

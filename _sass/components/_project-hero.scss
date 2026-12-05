@@ -1,0 +1,22 @@
+// PROTECTED: the project hero image and its parallax (AUDIT.md section 3).
+// Copied verbatim from the old style.scss and styleMobile.css. Do not change
+// these values. The raw numbers and the 1400px breakpoint are a documented
+// exception to the "tokens only" rule, so the hero looks exactly as before.
+// The hero needs a full-width parent: don't put it inside .container.
+
+.project-hero-image{
+    width: 100%;
+    height: 60vh;
+    min-height: 400px;
+    background-attachment: fixed;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+@media screen and (max-width : 1400px){
+.project-hero-image{
+     height: 40vh;
+     background-attachment: scroll;
+}
+}
