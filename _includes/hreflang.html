@@ -1,0 +1,16 @@
+{% comment %}
+  hreflang: <link rel="alternate" hreflang> tags pointing to every language
+  version of this page (pages sharing the same `ref`), so search engines
+  show the right language. Outputs nothing for untranslated pages.
+
+  Parameters: none.
+  Usage: {% include hreflang.html %}  (inside <head> in _layouts/base.html)
+{% endcomment %}
+{%- if page.ref -%}
+  {%- assign versions = site.pages | where: "ref", page.ref -%}
+  {%- if versions.size > 1 -%}
+    {%- for version in versions %}
+  <link rel="alternate" hreflang="{{ version.lang }}" href="{{ version.url | absolute_url }}">
+    {%- endfor %}
+  {%- endif -%}
+{%- endif -%}

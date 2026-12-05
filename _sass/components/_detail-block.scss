@@ -1,0 +1,27 @@
+// Detail block: the project's facts as a grid of label/value pairs.
+// Long rows (team, technologies) span the full width.
+
+.detail-block {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--grid-min-detail), 1fr));
+  gap: var(--space-m) var(--space-l);
+  padding-block: var(--space-l);
+  border-block: var(--border-thin) solid var(--color-line);
+}
+
+.detail-block__row--wide {
+  grid-column: 1 / -1;
+}
+
+.detail-block__label {
+  margin-bottom: var(--space-3xs);
+  color: var(--color-muted);
+  font-size: var(--step--1);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+}
+
+.detail-block__value {
+  color: var(--color-ink);
+}

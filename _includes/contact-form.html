@@ -1,0 +1,32 @@
+{% comment %}
+  contact-form: the contact form. Submissions go to Web3Forms, which
+  emails them to Laura; hCaptcha blocks spam. The access key is public
+  by design (Web3Forms keys only allow sending to the owner's address).
+
+  Parameters: none.
+  Usage: {% include contact-form.html %}  (inside contact-section.html)
+{% endcomment %}
+{%- assign t = site.data.i18n[page.lang].contact -%}
+<script src="https://web3forms.com/client/script.js" async defer></script>
+<form class="contact-form" action="https://api.web3forms.com/submit" method="POST" accept-charset="UTF-8">
+  <input type="hidden" name="access_key" value="16ce5844-0ac6-48ec-9cc0-2130d1031e52">
+
+  <div class="contact-form__field">
+    <label class="contact-form__label" for="contact-name">{{ t.name }} <span aria-hidden="true">*</span></label>
+    <input class="contact-form__input" type="text" name="Name" id="contact-name" required autocomplete="name">
+  </div>
+
+  <div class="contact-form__field">
+    <label class="contact-form__label" for="contact-email">{{ t.email }} <span aria-hidden="true">*</span></label>
+    <input class="contact-form__input" type="email" name="Email address" id="contact-email" required autocomplete="email">
+  </div>
+
+  <div class="contact-form__field">
+    <label class="contact-form__label" for="contact-message">{{ t.message }} <span aria-hidden="true">*</span></label>
+    <textarea class="contact-form__input contact-form__input--textarea" name="Message" id="contact-message" required placeholder="{{ t.message_placeholder }}"></textarea>
+  </div>
+
+  <div class="h-captcha contact-form__captcha" data-captcha="true"></div>
+
+  <button class="button contact-form__submit" type="submit">{{ t.submit }}</button>
+</form>

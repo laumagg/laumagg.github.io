@@ -1,0 +1,15 @@
+// Embedded project video (Vimeo, YouTube, LinkedIn or MP4), 16:9.
+
+.project-video {
+  aspect-ratio: var(--video-ratio);
+  overflow: hidden;
+  border-radius: var(--radius-m);
+  background: var(--color-surface);
+
+  iframe,
+  video {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+}

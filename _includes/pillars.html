@@ -1,0 +1,17 @@
+{% comment %}
+  pillars: the "How I work" blocks on the home page, side by side.
+
+  Parameters:
+    items  (required) list of { title, text } (from the home page's front matter)
+
+  Usage: {% include pillars.html items=page.pillars %}
+{% endcomment %}
+<ol class="pillars">
+  {%- for pillar in include.items %}
+  <li class="pillars__item animate-on-view">
+    <span class="pillars__number" aria-hidden="true">{{ forloop.index | prepend: "0" }}</span>
+    <h3 class="pillars__title">{{ pillar.title }}</h3>
+    <p class="pillars__text">{{ pillar.text }}</p>
+  </li>
+  {%- endfor %}
+</ol>

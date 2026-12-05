@@ -1,0 +1,34 @@
+{% comment %}
+  project-card: one project as a card linking to its page. The whole card
+  is the link. Large cards (home, flagships) also show the role tag and the
+  one-line outcome; small cards show the intro.
+
+  Parameters:
+    project  (required) a project page (from site.pages)
+    size     (optional) "large" or "small" (default)
+
+  Usage: {% include project-card.html project=p size="large" %}
+{% endcomment %}
+{%- assign p = include.project -%}
+{%- assign size = include.size | default: "small" -%}
+{%- if size == "large" and p.card.outcome -%}
+  {%- assign summary = p.card.outcome -%}
+{%- else -%}
+  {%- assign summary = p.intro -%}
+{%- endif -%}
+<article class="project-card project-card--{{ size }}">
+  <a class="project-card__link" href="{{ p.url | relative_url }}">
+    <div class="project-card__media">
+      <img class="project-card__image{% if p.card.orientation %} project-card__image--{{ p.card.orientation }}{% endif %}"
+           src="{{ p.card.image | relative_url }}" alt="" loading="lazy" decoding="async">
+    </div>
+    <div class="project-card__body">
+      <p class="project-card__meta">
+        <span>{{ p.year }}</span>
+        {%- if size == "large" and p.card.role-tag %}<span class="project-card__role">{{ p.card.role-tag }}</span>{% endif %}
+      </p>
+      <h3 class="project-card__title">{{ p.title | strip_html }}</h3>
+      <p class="project-card__summary">{{ summary }}</p>
+    </div>
+  </a>
+</article>

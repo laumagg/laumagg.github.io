@@ -1,0 +1,19 @@
+{% comment %}
+  stack-groups: the tech stack on About, one tag list per domain.
+  Primary tools are highlighted (and labelled for screen readers).
+
+  Parameters:
+    groups  (required) list of { name: {en, es}, tools: [{ name, primary }] }
+
+  Usage: {% include stack-groups.html groups=site.data.stack %}
+{% endcomment %}
+{%- assign t = site.data.i18n[page.lang].about -%}
+<div class="stack-groups">
+  {%- for group in include.groups %}
+  <div class="stack-groups__group animate-on-view">
+    <h3 class="stack-groups__title">{{ group.name[page.lang] | default: group.name[site.default_lang] }}</h3>
+    {% include tag-list.html tags=group.tools primary_label=t.primary %}
+  </div>
+  {%- endfor %}
+</div>
+<p class="stack-groups__legend"><span class="tag tag--primary" aria-hidden="true">●</span> {{ t.primary }}</p>

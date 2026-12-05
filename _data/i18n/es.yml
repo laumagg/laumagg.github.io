@@ -6,6 +6,8 @@ lang:
   switch_label: Idioma
 
 nav:
+  label: Principal
+  skip: Saltar al contenido
   home: Laura Amaro, inicio
   projects: Proyectos
   work: Trabajo
@@ -22,11 +24,6 @@ home:
   selected_work: Proyectos destacados
   how_i_work: Cómo trabajo
 
-index:
-  work_title: Trabajo
-  lab_title: Lab
-  art_title: Arte
-
 project:
   technologies: Tecnologías
   platform: Plataforma
@@ -42,7 +39,6 @@ project:
   team: Equipo
   artists: Artistas
   developers: Desarrollo
-  collaborators: Colaboración
   publication_intro: "Más detalles técnicos en nuestra publicación:"
   read_publication: Leer la publicación
   gallery: Galería
@@ -62,7 +58,6 @@ contact:
   email: Correo electrónico
   message: Mensaje
   message_placeholder: ¡Puedes escribirme en español, inglés, alemán, italiano o incluso catalán!
-  required: obligatorio
   submit: Enviar
 
 footer:

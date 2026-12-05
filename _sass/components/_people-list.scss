@@ -1,0 +1,11 @@
+// People in a project team: names (linked where possible) with their role.
+
+.people-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3xs) var(--space-l);
+}
+
+.people-list__role {
+  color: var(--color-muted);
+}

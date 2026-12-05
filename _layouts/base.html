@@ -1,0 +1,37 @@
+{% comment %}
+  base: the outer shell of every page. <head>, header, footer and scripts
+  exist only here. All other layouts (home, index, project, about) inherit it.
+{% endcomment %}
+{%- assign t = site.data.i18n[page.lang] -%}
+<!DOCTYPE html>
+<html lang="{{ page.lang | default: site.default_lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% seo %}
+  {%- include hreflang.html %}
+
+  <link rel="preload" href="{{ '/assets/fonts/instrument-sans-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/fraunces-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+
+  <link rel="icon" type="image/png" href="/assets/favicon/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon/favicon.svg">
+  <link rel="shortcut icon" href="/assets/favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="{{ site.title }}">
+  <link rel="manifest" href="/assets/favicon/site.webmanifest">
+
+  <script type="module" src="{{ '/assets/js/main.js' | relative_url }}"></script>
+</head>
+<body id="top" class="page page--{{ page.layout }}">
+  <a class="skip-link" href="#main">{{ t.nav.skip }}</a>
+  {% include site-header.html %}
+
+  <main id="main" class="page__main">
+    {{ content }}
+  </main>
+
+  {% include site-footer.html %}
+</body>
+</html>

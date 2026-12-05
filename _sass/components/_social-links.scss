@@ -1,0 +1,19 @@
+// Profile links (LinkedIn, GitHub) as a row of text links.
+
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-m);
+}
+
+.social-links__link {
+  font-weight: var(--weight-medium);
+}
+
+.social-links--footer .social-links__link {
+  color: var(--color-muted);
+
+  &:hover {
+    color: var(--color-accent-strong);
+  }
+}

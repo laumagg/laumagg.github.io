@@ -1,180 +1,37 @@
 ---
-layout: default
+layout: base
 ---
+{% comment %}
+  project: every project page (work, lab and art). Category differences
+  are handled inside detail-block.html, never by copying this layout.
+  #project-title-wrapper and the hero are PROTECTED (see ARCHITECTURE.md):
+  header-autohide.js watches the title block, and the hero must stay
+  full width, directly after it.
+{% endcomment %}
+<article class="project project--{{ page.category }}">
+  <header id="project-title-wrapper" class="project__header container animate-on-view">
+    <p class="eyebrow">{{ site.data.i18n[page.lang].nav[page.category] }}</p>
+    <h1 class="project__title">{{ page.title }}</h1>
+    {%- if page.subtitle %}
+    <p class="project__subtitle">{{ page.subtitle }}</p>
+    {%- endif %}
+    <p class="project__intro">{{ page.intro }}</p>
+  </header>
 
-<div id="project-wrapper">  
-    <div id="project-title-wrapper" class="project-section project-header-wrapper animate-on-view fade-in-slow">
-        <div>
-            <h1 class="project-title ">{{ page.title }}</h1>
-            {% if page.subtitle %}
-            <h3 class="project-subtitle">{{ page.subtitle }}</h3>
-            {% endif %}
-        </div>
-        <p class="project-intro">{{ page.intro }}</p>
-</div>
+  {% include project-hero.html %}
 
-<div id="project-hero" class="project-hero-image" style="background-image: url('{{ page.header-image | relative_url }}');">
-</div>
-    
-        
-    <div class="project-section">
-    <div class="project-details">
-        <div class="about-list-item animate-on-view fade-in-slow">
-            <p>Technologies</p>
-            <ul class="project-tech">
-                {% for t in page.tech %}
-                <li class="tag">{{ t }}</li>
-                {% endfor %}
-            </ul>
-            </div>
-
-            <table class="animate-on-view fade-in-slow">
-                
-                <tr>
-                    <td>Platform</td>
-                    <td>{{ page.platform }}</td>
-                </tr>                
-                <tr>
-                    <td>Year</td>
-                    <td>{{ page.year }}</td>
-                </tr>
-                <tr>
-                    <td>Location</td>
-                    <td>{{ page.location }}</td>
-                </tr>
-                {% if page.event %}
-                <tr>
-                    <td>Event</td>
-                    <td>{{ page.event }}</td>
-                </tr>
-                {% endif %}
-
-                <!-- team -->
-                {% if page.team.artists and page.team.artists.size > 0 %}
-                <tr>
-                    <td>Artists</td>
-                    <td>
-                        <ul class="people">
-                        {% for p in page.team.artists %}
-                            <li>
-                            {% if p.url %}
-                                <a href="{{ p.url }}" target="_blank" rel="noopener">{{ p.name }}</a>
-                            {% else %}
-                                {{ p.name }}
-                            {% endif %}
-                            {% if p.role %}<span class="muted"> — {{ p.role }}</span>{% endif %}
-                            </li>
-                        {% endfor %}
-                        </ul>
-                    </td>
-                <tr>
-                {% endif %}
-                
-                {% if page.team.developers and page.team.developers.size > 0 %}
-                <tr>
-                    <td>Developers</td>
-                    <td>
-                        <ul class="people">
-                        {% for p in page.team.developers %}
-                            <li>
-                            {% if p.url %}
-                                <a href="{{ p.url }}" target="_blank" rel="noopener">{{ p.name }}</a>
-                            {% else %}
-                                {{ p.name }}
-                            {% endif %}
-                            {% if p.role %}<span class="muted"> — {{ p.role }}</span>{% endif %}
-                            </li>
-                        {% endfor %}
-                        </ul>
-                    </td>
-                <tr>
-                {% endif %}
-                
-                {% if page.team.all and page.team.all.size > 0 %}
-                <tr>
-                    <td>Team</td>
-                    <td>
-                        <ul class="people">
-                        {% for p in page.team.all %}
-                            <li>
-                            {% if p.url %}
-                                <a href="{{ p.url }}" target="_blank" rel="noopener">{{ p.name }}</a>
-                            {% else %}
-                                {{ p.name }}
-                            {% endif %}
-                            {% if p.role %}<span class="muted"> — {{ p.role }}</span>{% endif %}
-                            </li>
-                        {% endfor %}
-                        </ul>
-                    </td>
-                <tr>
-                {% endif %}
-            </table>
-
-        </div>
-    </div>
-
-
-
-    {% if page.video %}
-    <div class="project-section">
-    {% if page.video.vimeo_id %}
-        <div class="video">
-        <iframe
-            src="https://player.vimeo.com/video/{{ page.video.vimeo_id }}{% if page.video.vimeo_hash %}?h={{ page.video.vimeo_hash }}{% endif %}"
-            frameborder="0"
-            allow="autoplay; fullscreen; picture-in-picture"
-            allowfullscreen>
-        </iframe>
-        </div>
-    {% endif %}
-
-    {% if page.video.youtube_id %}
-        <div class="video">
-        <iframe
-            src="https://www.youtube-nocookie.com/embed/{{ page.video.youtube_id }}"
-            frameborder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen>
-        </iframe>
-        </div>
-    {% endif %}
-
-    {% if page.video.linkedin_embed %}
-        <div class="video">
-        {{ page.video.linkedin_embed }}
-        </div>
-    {% endif %}
-
-    {% if page.video.mp4 %}
-        <video class="video-file" controls playsinline>
-        <source src="{{ page.video.mp4 | relative_url }}" type="video/mp4">
-        </video>
-    {% endif %}
-    </div>
-    {% endif %}
-
-  <div class="project-section">
-    <div class="project-summary animate-on-view fade-in-slow">
+  <div class="project__body container">
+    {% include detail-block.html %}
+    {% include project-video.html %}
+    <div class="project__text prose">
       {{ content }}
     </div>
-
-        {% if page.publication %}
-        <div class="project-publication animate-on-view fade-in-slow">
-            <h3>Check out our publication for more technical details:</h3>
-            <ul>
-                <li>{{ page.publication.title }}</li>
-                <li>{{ page.publication.venue }}</li>
-                <li>{{ page.publication.year }}</li>
-                <li><a href="{{ page.publication.url }}" target="_blank" rel="noopener">Read the publication</a></li>
-
-            </ul>
-        </div>
-        {% endif %}
+    {% include project-publication.html %}
   </div>
 
-    <div class="project-section">
-    {% include image-gallery.html folder=page.gallery-media-path %}
-    </div>
-</div>
+  <div class="container">
+    {% include gallery.html folder=page.gallery-media-path orientation=page.gallery-orientation %}
+  </div>
 
+  {% include project-pager.html %}
+</article>

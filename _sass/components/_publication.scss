@@ -1,0 +1,32 @@
+// Highlighted box linking to a related research paper.
+
+.publication {
+  max-width: var(--measure);
+  padding: var(--space-l);
+  background: var(--color-accent-soft);
+  border-radius: var(--radius-l);
+
+  > * + * {
+    margin-top: var(--space-2xs);
+  }
+}
+
+.publication__intro {
+  color: var(--color-muted);
+  font-size: var(--step--1);
+}
+
+.publication__title {
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  line-height: var(--leading-snug);
+}
+
+.publication__meta {
+  font-style: italic;
+}
+
+.publication__link {
+  font-weight: var(--weight-semibold);
+}

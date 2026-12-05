@@ -1,0 +1,49 @@
+// Home hero: name, tagline, positioning line and buttons next to a photo.
+
+.home-hero {
+  display: grid;
+  gap: var(--space-xl);
+  align-items: center;
+  padding-block: var(--space-2xl);
+
+  @media (min-width: $bp-lg) {
+    grid-template-columns: 3fr 2fr;
+  }
+}
+
+.home-hero__name {
+  display: block;
+  margin-bottom: var(--space-s);
+  color: var(--color-accent-strong);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+}
+
+.home-hero__tagline {
+  display: block;
+  font-size: var(--step-5);
+}
+
+.home-hero__positioning {
+  max-width: var(--measure);
+  margin-top: var(--space-m);
+  font-size: var(--step-1);
+  line-height: var(--leading-snug);
+}
+
+.home-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+  margin-top: var(--space-l);
+}
+
+.home-hero__photo {
+  width: 100%;
+  aspect-ratio: var(--photo-ratio);
+  object-fit: cover;
+  border-radius: var(--radius-l);
+}

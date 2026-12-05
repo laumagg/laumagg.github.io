@@ -1,0 +1,30 @@
+{% comment %}
+  gallery: every image in a folder under uploads/, in file-name order.
+  Alt text is the file name for now; real alt texts go through Laura's
+  content approval (CONTENT_TODO.md).
+
+  Parameters:
+    folder       (required) e.g. page.gallery-media-path ("/uploads/cpr")
+    orientation  (optional) "vertical" for portrait images: shown side by side
+
+  Usage: {% include gallery.html folder=page.gallery-media-path orientation=page.gallery-orientation %}
+{% endcomment %}
+{%- assign extensions = ".jpg,.jpeg,.png,.webp,.JPG,.JPEG,.PNG" | split: "," -%}
+{%- assign folder_path = include.folder | append: "/" -%}
+{%- capture items -%}
+  {%- for file in site.static_files -%}
+    {%- if file.path contains folder_path and extensions contains file.extname -%}
+      {%- assign file_name = file.path | split: "/" | last | replace: file.extname, "" %}
+    <li class="gallery__item">
+      <img class="gallery__image" src="{{ file.path | relative_url }}" alt="{{ file_name }}" loading="lazy" decoding="async">
+    </li>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if items != "" %}
+<section class="gallery{% if include.orientation %} gallery--{{ include.orientation }}{% endif %}" aria-labelledby="gallery-title">
+  <h2 class="visually-hidden" id="gallery-title">{{ site.data.i18n[page.lang].project.gallery }}</h2>
+  <ul class="gallery__list">{{ items }}
+  </ul>
+</section>
+{%- endif %}

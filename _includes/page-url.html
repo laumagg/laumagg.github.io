@@ -1,0 +1,20 @@
+{% comment %}
+  page-url: finds the URL of a page by its `ref`, in the current language.
+  Falls back to the default language when no translation exists yet.
+  Result: sets the variable `page_url` (empty if no page has that ref).
+
+  Parameters:
+    ref   (required) the page's `ref` front matter value
+    lang  (optional) language to look for; default: page.lang
+
+  Usage:
+    {% include page-url.html ref="about" %}
+    <a href="{{ page_url | relative_url }}">…</a>
+{% endcomment %}
+{%- assign _lang = include.lang | default: page.lang | default: site.default_lang -%}
+{%- assign _matches = site.pages | where: "ref", include.ref -%}
+{%- assign _target = _matches | where: "lang", _lang | first -%}
+{%- unless _target -%}
+  {%- assign _target = _matches | where: "lang", site.default_lang | first -%}
+{%- endunless -%}
+{%- assign page_url = _target.url | default: "" -%}

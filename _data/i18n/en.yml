@@ -7,6 +7,8 @@ lang:
   switch_label: Language
 
 nav:
+  label: Main
+  skip: Skip to content
   home: Laura Amaro, home
   projects: Projects
   work: Work
@@ -23,11 +25,6 @@ home:
   selected_work: Selected work
   how_i_work: How I work
 
-index:
-  work_title: Work
-  lab_title: Lab
-  art_title: Art
-
 project:
   technologies: Technologies
   platform: Platform
@@ -43,7 +40,6 @@ project:
   team: Team
   artists: Artists
   developers: Developers
-  collaborators: Collaborators
   publication_intro: "Check out our publication for more technical details:"
   read_publication: Read the publication
   gallery: Gallery
@@ -63,7 +59,6 @@ contact:
   email: Email address
   message: Message
   message_placeholder: Feel free to write in English, German, Spanish, Italian or even Catalan!
-  required: required
   submit: Submit
 
 footer:

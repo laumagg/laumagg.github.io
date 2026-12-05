@@ -1,0 +1,27 @@
+// Grid of project cards. Large: two per row. Small: as many as fit.
+// Personal detail from the old site: hovering a card greys out the others.
+
+.project-grid {
+  display: grid;
+  gap: var(--space-xl) var(--space-l);
+
+  & + & {
+    margin-top: var(--space-2xl);
+  }
+}
+
+.project-grid--large {
+  @media (min-width: $bp-md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.project-grid--small {
+  grid-template-columns: repeat(auto-fill, minmax(var(--grid-min-card), 1fr));
+}
+
+@media (hover: hover) {
+  .project-grid:hover .project-card:not(:hover) .project-card__image {
+    filter: grayscale(100%);
+  }
+}

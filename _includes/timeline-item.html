@@ -1,0 +1,55 @@
+{% comment %}
+  timeline-item: one entry of the experience or education timeline on About.
+  Shows years, title, organisation and a few lines, plus links to related
+  project pages. Text fields fall back to English if the translation is empty.
+
+  Parameters:
+    title     (required) per-language object, e.g. entry.role
+    org       (required) organisation or institution (string)
+    location  (optional) per-language object
+    start     (required) "YYYY-MM"
+    end       (optional) "YYYY-MM"; empty = current
+    lines     (optional) per-language object holding a list of strings, or a single string
+    related   (optional) list of page refs
+
+  Usage:
+    {% include timeline-item.html title=entry.role org=entry.organisation
+       location=entry.location start=entry.start end=entry.end
+       lines=entry.summary related=entry.related_projects %}
+{% endcomment %}
+{%- assign lang = page.lang -%}
+{%- assign fallback = site.default_lang -%}
+{%- assign title = include.title[lang] | default: include.title[fallback] -%}
+{%- assign location = include.location[lang] | default: include.location[fallback] -%}
+{%- assign lines = include.lines[lang] | default: include.lines[fallback] -%}
+{%- assign start_year = include.start | slice: 0, 4 -%}
+{%- if include.end -%}
+  {%- assign end_label = include.end | slice: 0, 4 -%}
+{%- else -%}
+  {%- assign end_label = site.data.i18n[lang].about.present -%}
+{%- endif -%}
+<li class="timeline__item animate-on-view">
+  <p class="timeline__years">{{ start_year }}{% if end_label != start_year %} – {{ end_label }}{% endif %}</p>
+  <div class="timeline__content">
+    <h3 class="timeline__title">{{ title }}</h3>
+    <p class="timeline__org">{{ include.org }}{% if location %}<span class="timeline__location"> · {{ location }}</span>{% endif %}</p>
+    {%- if lines %}
+    <ul class="timeline__lines">
+      {%- for line in lines %}
+      <li>{{ line }}</li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+    {%- if include.related and include.related.size > 0 %}
+    <ul class="timeline__related">
+      {%- for ref in include.related %}
+      {%- assign related_page = site.pages | where: "ref", ref | where: "lang", lang | first %}
+      {%- unless related_page %}{% assign related_page = site.pages | where: "ref", ref | where: "lang", fallback | first %}{% endunless %}
+      {%- if related_page %}
+      <li><a href="{{ related_page.url | relative_url }}">{{ related_page.title | strip_html }}</a></li>
+      {%- endif %}
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+  </div>
+</li>

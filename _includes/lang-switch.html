@@ -1,0 +1,25 @@
+{% comment %}
+  lang-switch: links to this page in the other language(s), found through
+  the shared `ref`. If the page isn't translated, it links to the other
+  language's home page. Shows nothing until another language exists.
+
+  Parameters: none.
+  Usage: {% include lang-switch.html %}  (inside the site header)
+{% endcomment %}
+{%- capture lang_links -%}
+  {%- for lang in site.languages -%}
+    {%- if lang != page.lang -%}
+      {%- assign other = site.pages | where: "ref", page.ref | where: "lang", lang | first -%}
+      {%- unless other -%}{%- assign other = site.pages | where: "ref", "home" | where: "lang", lang | first -%}{%- endunless -%}
+      {%- if other -%}
+      <li><a class="lang-switch__link" href="{{ other.url | relative_url }}" hreflang="{{ lang }}" lang="{{ lang }}" title="{{ site.data.i18n[lang].lang.name }}">{{ lang | upcase }}</a></li>
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if lang_links != "" %}
+<ul class="lang-switch" aria-label="{{ site.data.i18n[page.lang].lang.switch_label }}">
+  <li><span class="lang-switch__current" aria-current="true">{{ page.lang | upcase }}</span></li>
+  {{ lang_links }}
+</ul>
+{%- endif %}

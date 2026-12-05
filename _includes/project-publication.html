@@ -1,0 +1,15 @@
+{% comment %}
+  project-publication: a highlighted box linking to the paper about the project.
+
+  Parameters: none (reads page.publication: title, venue, year, url).
+  Usage: {% include project-publication.html %}  (in _layouts/project.html)
+{% endcomment %}
+{%- if page.publication -%}
+{%- assign t = site.data.i18n[page.lang].project -%}
+<aside class="publication animate-on-view">
+  <p class="publication__intro">{{ t.publication_intro }}</p>
+  <p class="publication__title">{{ page.publication.title }}</p>
+  <p class="publication__meta">{{ page.publication.venue }} · {{ page.publication.year }}</p>
+  <a class="publication__link" href="{{ page.publication.url }}" rel="noopener">{{ t.read_publication }}</a>
+</aside>
+{%- endif -%}

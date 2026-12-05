@@ -1,0 +1,55 @@
+---
+layout: base
+---
+{% comment %}
+  about: bio with photo, experience timeline, education and tech stack.
+  All content comes from _data/ (bio.yml, experience.yml, education.yml,
+  stack.yml); headings from i18n.
+{% endcomment %}
+{%- assign t = site.data.i18n[page.lang].about -%}
+{%- assign bio = site.data.bio -%}
+{%- assign paragraphs = bio.paragraphs[page.lang] | default: bio.paragraphs[site.default_lang] -%}
+
+<section class="about-intro container">
+  <div class="about-intro__text">
+    <h1 class="about-intro__title">{{ page.title }}</h1>
+    <div class="prose">
+      {%- for paragraph in paragraphs %}
+      <p>{{ paragraph }}</p>
+      {%- endfor %}
+    </div>
+  </div>
+  {%- if bio.photo.src contains "/" %}
+  <img class="about-intro__photo" src="{{ bio.photo.src | relative_url }}" alt="{{ bio.photo.alt[page.lang] | default: bio.photo.alt[site.default_lang] }}">
+  {%- endif %}
+</section>
+
+<section class="section" aria-labelledby="experience-title">
+  <div class="container container--narrow">
+    <h2 class="section__title" id="experience-title">{{ t.experience }}</h2>
+    <ol class="timeline">
+      {%- for entry in site.data.experience %}
+      {% include timeline-item.html title=entry.role org=entry.organisation location=entry.location start=entry.start end=entry.end lines=entry.summary related=entry.related_projects %}
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="education-title">
+  <div class="container container--narrow">
+    <h2 class="section__title" id="education-title">{{ t.education }}</h2>
+    <ol class="timeline">
+      {%- for entry in site.data.education %}
+      {%- assign related = entry.related_project | split: "," %}
+      {% include timeline-item.html title=entry.degree org=entry.institution start=entry.start end=entry.end lines=entry.thesis related=related %}
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="section section--surface" aria-labelledby="stack-title">
+  <div class="container">
+    <h2 class="section__title" id="stack-title">{{ t.tech_stack }}</h2>
+    {% include stack-groups.html groups=site.data.stack %}
+  </div>
+</section>

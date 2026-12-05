@@ -1,0 +1,10 @@
+{% comment %}
+  detail-tech: the "Technologies" row of the detail block, as tags.
+
+  Parameters: none (reads page.tech; needs `t` from detail-block.html).
+  Usage: {% include detail-tech.html %}
+{% endcomment %}
+{%- if page.tech and page.tech.size > 0 -%}
+  {%- capture tags_html -%}{% include tag-list.html tags=page.tech %}{%- endcapture -%}
+  {% include detail-row.html label=t.technologies value=tags_html wide=true %}
+{%- endif -%}

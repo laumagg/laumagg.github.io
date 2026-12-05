@@ -1,0 +1,23 @@
+// About page: bio next to the photo.
+
+.about-intro {
+  display: grid;
+  gap: var(--space-xl);
+  align-items: start;
+  padding-block: var(--space-2xl) var(--space-l);
+
+  @media (min-width: $bp-lg) {
+    grid-template-columns: 3fr 2fr;
+  }
+}
+
+.about-intro__title {
+  margin-bottom: var(--space-l);
+}
+
+.about-intro__photo {
+  width: 100%;
+  aspect-ratio: var(--photo-ratio);
+  object-fit: cover;
+  border-radius: var(--radius-l);
+}

@@ -1,0 +1,16 @@
+{% comment %}
+  people-list: a list of people with optional link and role.
+
+  Parameters:
+    people  (required) list of { name, url (optional), role (optional) }
+
+  Usage: {% include people-list.html people=page.team.artists %}
+{% endcomment %}
+<ul class="people-list">
+  {%- for person in include.people %}
+  <li class="people-list__item">
+    {%- if person.url %}<a href="{{ person.url }}" rel="noopener">{{ person.name }}</a>{% else %}{{ person.name }}{% endif %}
+    {%- if person.role %}<span class="people-list__role"> — {{ person.role }}</span>{% endif -%}
+  </li>
+  {%- endfor %}
+</ul>

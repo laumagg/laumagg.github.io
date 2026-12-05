@@ -1,0 +1,13 @@
+{% comment %}
+  detail-block: the facts at the top of a project page (year, role, team…).
+  Which rows appear depends on the page's category; each variant is a
+  small include: detail-block-work.html, -lab.html, -art.html.
+  Empty values are skipped, so unapproved detail.* fields don't show.
+
+  Parameters: none (reads the page's front matter).
+  Usage: {% include detail-block.html %}  (only in _layouts/project.html)
+{% endcomment %}
+{%- assign t = site.data.i18n[page.lang].project -%}
+<dl class="detail-block animate-on-view">
+  {% include detail-block-{{ page.category }}.html %}
+</dl>

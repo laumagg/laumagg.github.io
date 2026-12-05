@@ -1,0 +1,21 @@
+// Contact section on the home page: invitation and links next to the form.
+
+.contact {
+  margin-top: var(--space-2xl);
+  scroll-margin-top: var(--header-height);
+}
+
+.contact__inner {
+  display: grid;
+  gap: var(--space-xl);
+
+  @media (min-width: $bp-lg) {
+    grid-template-columns: 2fr 3fr;  // form gets a bit more room than the text
+    align-items: start;
+  }
+}
+
+.contact__text {
+  margin-block: var(--space-s) var(--space-m);
+  max-width: var(--measure);
+}

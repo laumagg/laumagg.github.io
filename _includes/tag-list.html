@@ -1,0 +1,16 @@
+{% comment %}
+  tag-list: a row of small tags (technologies, tools).
+
+  Parameters:
+    tags  (required) list of strings, or of { name, primary } objects
+                     (primary: true highlights the tag)
+    primary_label  (optional) screen-reader text for primary tags, e.g. "Primary"
+
+  Usage: {% include tag-list.html tags=page.tech %}
+{% endcomment %}
+<ul class="tag-list">
+  {%- for tag in include.tags %}
+  {%- assign tag_name = tag.name | default: tag %}
+  <li class="tag{% if tag.primary %} tag--primary{% endif %}">{{ tag_name }}{% if tag.primary and include.primary_label %}<span class="visually-hidden"> ({{ include.primary_label }})</span>{% endif %}</li>
+  {%- endfor %}
+</ul>

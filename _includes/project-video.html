@@ -1,0 +1,28 @@
+{% comment %}
+  project-video: the page's video, from Vimeo, YouTube, a LinkedIn embed
+  or a local MP4 file.
+
+  Parameters: none (reads page.video: vimeo_id + vimeo_hash, youtube_id,
+              linkedin_embed or mp4).
+  Usage: {% include project-video.html %}  (in _layouts/project.html)
+{% endcomment %}
+{%- if page.video -%}
+{%- assign video_title = page.title | strip_html -%}
+<div class="project-video">
+  {%- if page.video.vimeo_id %}
+  <iframe class="project-video__frame" title="{{ video_title }}"
+          src="https://player.vimeo.com/video/{{ page.video.vimeo_id }}{% if page.video.vimeo_hash %}?h={{ page.video.vimeo_hash }}{% endif %}"
+          allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+  {%- elsif page.video.youtube_id %}
+  <iframe class="project-video__frame" title="{{ video_title }}"
+          src="https://www.youtube-nocookie.com/embed/{{ page.video.youtube_id }}"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+  {%- elsif page.video.linkedin_embed %}
+  {{ page.video.linkedin_embed }}
+  {%- elsif page.video.mp4 %}
+  <video class="project-video__frame" controls playsinline preload="metadata">
+    <source src="{{ page.video.mp4 | relative_url }}" type="video/mp4">
+  </video>
+  {%- endif %}
+</div>
+{%- endif -%}

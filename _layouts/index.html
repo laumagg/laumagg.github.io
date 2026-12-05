@@ -1,0 +1,28 @@
+---
+layout: base
+---
+{% comment %}
+  index: the Work, Lab and Art listing pages. The page's `project_category`
+  front matter decides which projects are listed. Flagship projects come
+  first as large cards, the rest follow as small cards, each in `order`.
+  The page's Markdown body (optional) is shown as an intro.
+{% endcomment %}
+{%- assign projects = site.pages | where: "layout", "project" | where: "category", page.project_category | where: "lang", page.lang | sort: "order" -%}
+{%- assign flagships = projects | where: "flagship", true -%}
+{%- assign others = projects | where_exp: "p", "p.flagship != true" -%}
+
+<header class="page-header container">
+  <h1 class="page-header__title">{{ page.title }}</h1>
+  {%- if content != "" %}
+  <div class="page-header__intro prose">{{ content }}</div>
+  {%- endif %}
+</header>
+
+<div class="container">
+  {%- if flagships.size > 0 %}
+  {% include project-grid.html projects=flagships size="large" %}
+  {%- endif %}
+  {%- if others.size > 0 %}
+  {% include project-grid.html projects=others %}
+  {%- endif %}
+</div>

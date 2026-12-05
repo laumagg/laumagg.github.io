@@ -1,0 +1,13 @@
+{% comment %}
+  detail-block-art: rows of the detail block on Art pages.
+  Order: year · venue · medium · technologies · my role · collaborators (team) · location
+  `event` is shown as "Venue" and `platform` as "Medium" on art pages.
+  Usage: included by detail-block.html, which sets `t`.
+{% endcomment %}
+{% include detail-row.html label=t.year value=page.year %}
+{% include detail-row.html label=t.venue value=page.event %}
+{% include detail-row.html label=t.medium value=page.platform %}
+{% include detail-tech.html %}
+{% include detail-row.html label=t.my_role value=page.detail.my-role %}
+{% include detail-team.html %}
+{% include detail-row.html label=t.location value=page.location %}

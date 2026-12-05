@@ -1,0 +1,101 @@
+// Site header: sticky bar with the logo, the menu button (mobile) and the
+// navigation. Navigation and submenu styles live in components/_site-nav.scss.
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  background: var(--color-header-bg);
+  border-bottom: var(--border-thin) solid var(--color-line);
+  backdrop-filter: blur(var(--header-blur));
+  transition: transform var(--duration-base) ease, opacity var(--duration-base) ease;
+
+  // Set by header-autohide.js on project pages (protected behaviour).
+  // Keyboard users still see it as soon as focus moves into it.
+  &.is-hidden:not(:focus-within) {
+    transform: translateY(-110%);
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-m);
+  min-height: var(--header-height);
+}
+
+// The old site's heading font, kept as a small personal signature.
+.site-header__logo {
+  color: var(--color-ink);
+  font-family: var(--font-wordmark);
+  font-size: var(--step-1);
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:hover {
+    color: var(--color-accent-strong);
+  }
+}
+
+// Hamburger button, mobile only.
+.site-header__toggle {
+  display: grid;
+  place-items: center;
+  width: var(--space-xl);
+  height: var(--space-xl);
+  margin-right: calc(-1 * var(--space-xs));
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: var(--radius-m);
+
+  @media (min-width: $bp-md) {
+    display: none;
+  }
+}
+
+// Three bars drawn with one element and two pseudo-elements; they turn
+// into an X when the menu is open.
+.site-header__toggle-bars,
+.site-header__toggle-bars::before,
+.site-header__toggle-bars::after {
+  display: block;
+  width: var(--space-m);
+  height: var(--border-thick);
+  background: var(--color-ink);
+  border-radius: var(--radius-pill);
+  transition: transform var(--duration-base) var(--ease-out), background-color var(--duration-fast);
+}
+
+.site-header__toggle-bars {
+  position: relative;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+  }
+
+  &::before { transform: translateY(calc(-1 * var(--space-2xs))); }
+  &::after { transform: translateY(var(--space-2xs)); }
+}
+
+.site-header__toggle[aria-expanded="true"] .site-header__toggle-bars {
+  background: transparent;
+
+  &::before { transform: rotate(45deg); }
+  &::after { transform: rotate(-45deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header,
+  .site-header__toggle-bars,
+  .site-header__toggle-bars::before,
+  .site-header__toggle-bars::after {
+    transition: none;
+  }
+}

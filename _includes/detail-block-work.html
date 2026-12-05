@@ -1,0 +1,13 @@
+{% comment %}
+  detail-block-work: rows of the detail block on Work pages.
+  Order: year · organisation · my role · team size · platform · location · team · technologies
+  Usage: included by detail-block.html, which sets `t`.
+{% endcomment %}
+{% include detail-row.html label=t.year value=page.year %}
+{% include detail-row.html label=t.organisation value=page.detail.organisation %}
+{% include detail-row.html label=t.my_role value=page.detail.my-role %}
+{% include detail-row.html label=t.team_size value=page.detail.team-size %}
+{% include detail-row.html label=t.platform value=page.platform %}
+{% include detail-row.html label=t.location value=page.location %}
+{% include detail-team.html %}
+{% include detail-tech.html %}

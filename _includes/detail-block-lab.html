@@ -1,0 +1,13 @@
+{% comment %}
+  detail-block-lab: rows of the detail block on Lab pages.
+  Order: year · event · my role · team · technologies · platform · location · result
+  Usage: included by detail-block.html, which sets `t`.
+{% endcomment %}
+{% include detail-row.html label=t.year value=page.year %}
+{% include detail-row.html label=t.event value=page.event %}
+{% include detail-row.html label=t.my_role value=page.detail.my-role %}
+{% include detail-team.html %}
+{% include detail-tech.html %}
+{% include detail-row.html label=t.platform value=page.platform %}
+{% include detail-row.html label=t.location value=page.location %}
+{% include detail-row.html label=t.result value=page.detail.result %}

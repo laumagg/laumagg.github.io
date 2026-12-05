@@ -1,0 +1,18 @@
+{% comment %}
+  detail-team: the team rows of the detail block, one row per group in the
+  page's `team` front matter (artists, developers, all).
+
+  Parameters: none (reads page.team; needs `t` from detail-block.html).
+  Usage: {% include detail-team.html %}
+{% endcomment %}
+{%- assign groups = "artists,developers,all" | split: "," -%}
+{%- assign labels = "artists,developers,team" | split: "," -%}
+{%- for group in groups -%}
+  {%- assign people = page.team[group] -%}
+  {%- if people and people.size > 0 -%}
+    {%- capture people_html -%}{% include people-list.html people=people %}{%- endcapture -%}
+    {%- assign label_key = labels[forloop.index0] -%}
+    {%- assign label = t[label_key] -%}
+    {% include detail-row.html label=label value=people_html wide=true %}
+  {%- endif -%}
+{%- endfor -%}

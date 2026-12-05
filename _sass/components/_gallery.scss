@@ -1,0 +1,28 @@
+// Project image gallery. Landscape images run full width, one below the other;
+// portrait images (gallery--vertical) sit side by side.
+
+.gallery {
+  margin-top: var(--space-2xl);
+}
+
+.gallery__list {
+  display: grid;
+  gap: var(--space-m);
+}
+
+.gallery__image {
+  width: 100%;
+  border-radius: var(--radius-m);
+}
+
+.gallery--vertical {
+  .gallery__list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .gallery__item {
+    max-width: var(--gallery-vertical-max);
+  }
+}

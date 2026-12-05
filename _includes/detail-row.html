@@ -1,0 +1,17 @@
+{% comment %}
+  detail-row: one label/value pair of the detail block. Outputs nothing
+  when the value is empty.
+
+  Parameters:
+    label  (required) the row label, from i18n
+    value  (required) text or HTML to show
+    wide   (optional) true = the row spans the full width (lists, tags)
+
+  Usage: {% include detail-row.html label=t.year value=page.year %}
+{% endcomment %}
+{%- if include.value and include.value != "" %}
+<div class="detail-block__row{% if include.wide %} detail-block__row--wide{% endif %}">
+  <dt class="detail-block__label">{{ include.label }}</dt>
+  <dd class="detail-block__value">{{ include.value }}</dd>
+</div>
+{%- endif %}
