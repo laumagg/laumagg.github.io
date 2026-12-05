@@ -1,0 +1,111 @@
+// Design tokens: every colour, font, size, space and timing used on the site.
+// Nothing outside this file may use a raw colour or a magic number.
+// Light mode only. Because everything is a custom property, a dark theme can
+// later be added by overriding these values in one block.
+
+// Breakpoints are Sass variables because CSS custom properties can't be used
+// inside media queries.
+$bp-sm: 36rem;   // ~576px: large phones
+$bp-md: 48rem;   // ~768px: tablets, mobile menu switches to desktop nav
+$bp-lg: 64rem;   // ~1024px: wide layouts (two-column hero, About grid)
+
+:root {
+  // Colour ----------------------------------------------------------------
+  // Accent: option A from content-proposals/accent-colours.html (Laura to choose).
+  // --color-accent is the terracotta of the old site, for large text and
+  // decoration only (3.6:1 on the background). --color-accent-strong passes
+  // WCAG AA for normal text (5.4:1) and white button labels (5.6:1).
+  --color-accent: #C96A4A;
+  --color-accent-strong: #A44F31;
+  --color-accent-soft: #F6E4DC;
+
+  --color-bg: #FCFAF7;
+  --color-surface: #F4EFE9;
+  --color-ink: #2A2526;          // headings (14.5:1)
+  --color-text: #4A4446;         // body text (9.1:1)
+  --color-muted: #6B6264;        // secondary text (5.7:1)
+  --color-line: #E4DCD4;         // borders and rules, decorative only
+  --color-on-accent: #FFFFFF;
+  --color-header-bg: rgba(252, 250, 247, 0.88);
+  --color-shadow: rgba(42, 37, 38, 0.12);
+
+  // Type ------------------------------------------------------------------
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-wordmark: "Bruno Ace", var(--font-body);  // the old site's heading font, kept for the name only
+  --font-mono: ui-monospace, "Cascadia Code", Menlo, monospace;
+
+  // Fluid type scale: each step grows with the viewport between 320px and 1280px.
+  --step--1: clamp(0.84rem, 0.82rem + 0.1vw, 0.9rem);
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --step-1: clamp(1.2rem, 1.12rem + 0.4vw, 1.45rem);
+  --step-2: clamp(1.44rem, 1.3rem + 0.7vw, 1.9rem);
+  --step-3: clamp(1.73rem, 1.5rem + 1.15vw, 2.5rem);
+  --step-4: clamp(2.07rem, 1.7rem + 1.85vw, 3.3rem);
+  --step-5: clamp(2.5rem, 1.9rem + 3vw, 4.4rem);
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  --leading-tight: 1.15;
+  --leading-snug: 1.35;
+  --leading-body: 1.65;
+  --tracking-caps: 0.08em;
+
+  --measure: 66ch;               // comfortable line length for running text
+
+  // Space -----------------------------------------------------------------
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: 2rem;
+  --space-xl: 3rem;
+  --space-2xl: clamp(3rem, 2rem + 4vw, 5rem);
+  --space-3xl: clamp(4rem, 2.5rem + 6vw, 8rem);
+
+  // Layout ----------------------------------------------------------------
+  --container-max: 72rem;
+  --container-narrow: 46rem;
+  --gutter: clamp(1.25rem, 0.5rem + 3.5vw, 3rem);
+  --header-height: 4.5rem;
+  --card-ratio: 4 / 3;
+  --card-ratio-wide: 16 / 10;
+  --photo-ratio: 4 / 5;
+  --video-ratio: 16 / 9;
+  --gallery-vertical-max: 13em;  // portrait gallery images (AR-Luft, Weaving Dreams), as on the old site
+  --textarea-min-height: 9rem;
+  // Minimum column widths of auto-filling grids. min() keeps them from
+  // overflowing narrow screens.
+  --grid-min-card: min(100%, 18rem);
+  --grid-min-detail: min(100%, 12rem);
+  --grid-min-stack: min(100%, 20rem);
+  --timeline-years-width: 9rem;
+  --submenu-min-width: 11rem;
+  --chevron-size: 0.45em;
+  --header-blur: 8px;
+
+  // Shape -----------------------------------------------------------------
+  --radius-s: 0.25rem;
+  --radius-m: 0.6rem;
+  --radius-l: 1rem;
+  --radius-pill: 999px;
+  --border-thin: 1px;
+  --border-thick: 2px;
+  --focus-ring: 3px solid var(--color-accent-strong);
+  --focus-offset: 3px;
+
+  // Motion ----------------------------------------------------------------
+  --duration-fast: 150ms;
+  --duration-base: 300ms;
+  --duration-slow: 900ms;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --reveal-distance: 0.5rem;
+  --hover-zoom: 1.04;
+
+  // Layers ----------------------------------------------------------------
+  --z-header: 1000;
+  --z-submenu: 1010;
+}

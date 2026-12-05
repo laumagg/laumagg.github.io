@@ -1,0 +1,23 @@
+// Fade-in when an element scrolls into view. reveal-on-scroll.js marks
+// elements that start below the screen as .is-pending and removes the class
+// when they come into view. Without JS, or with reduced motion, nothing is hidden.
+
+.animate-on-view {
+  transition: opacity var(--duration-slow) var(--ease-out), transform var(--duration-slow) var(--ease-out);
+
+  &.is-pending {
+    opacity: 0;
+    transform: translateY(var(--reveal-distance));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-on-view {
+    transition: none;
+
+    &.is-pending {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}

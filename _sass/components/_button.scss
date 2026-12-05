@@ -1,0 +1,33 @@
+// Buttons: solid accent (primary action) and outlined (secondary action).
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2xs);
+  padding: var(--space-xs) var(--space-m);
+  background: var(--color-accent-strong);
+  border: var(--border-thick) solid var(--color-accent-strong);
+  border-radius: var(--radius-pill);
+  color: var(--color-on-accent);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+  transition: background-color var(--duration-fast) ease, color var(--duration-fast) ease, border-color var(--duration-fast) ease;
+
+  &:hover {
+    background: var(--color-ink);
+    border-color: var(--color-ink);
+    color: var(--color-on-accent);
+  }
+}
+
+.button--secondary {
+  background: transparent;
+  color: var(--color-ink);
+  border-color: var(--color-ink);
+
+  &:hover {
+    background: var(--color-ink);
+    color: var(--color-bg);
+  }
+}

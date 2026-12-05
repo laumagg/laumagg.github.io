@@ -1,0 +1,24 @@
+// Tag lists (technologies, tools). Primary tags are filled with the accent tint.
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+}
+
+.tag {
+  padding: var(--space-3xs) var(--space-xs);
+  border: var(--border-thin) solid var(--color-line);
+  border-radius: var(--radius-pill);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: var(--step--1);
+  line-height: var(--leading-snug);
+}
+
+.tag--primary {
+  background: var(--color-accent-soft);
+  border-color: var(--color-accent-soft);
+  color: var(--color-ink);
+  font-weight: var(--weight-medium);
+}
