@@ -1,0 +1,75 @@
+# UI strings in English. Layouts and includes read them as
+# site.data.i18n[page.lang].<group>.<key>. es.yml must have the same keys.
+# Page content (project texts, bio) does not belong here.
+
+lang:
+  name: English
+  switch_label: Language
+
+nav:
+  home: Laura Amaro, home
+  projects: Projects
+  work: Work
+  lab: Lab
+  art: Art
+  about: About
+  contact: Contact
+  menu_open: Open menu
+  menu_close: Close menu
+
+home:
+  see_work: See work
+  get_in_touch: Get in touch
+  selected_work: Selected work
+  how_i_work: How I work
+
+index:
+  work_title: Work
+  lab_title: Lab
+  art_title: Art
+
+project:
+  technologies: Technologies
+  platform: Platform
+  year: Year
+  location: Location
+  event: Event
+  venue: Venue
+  organisation: Organisation
+  my_role: My role
+  team_size: Team size
+  result: Result
+  medium: Medium
+  team: Team
+  artists: Artists
+  developers: Developers
+  collaborators: Collaborators
+  publication_intro: "Check out our publication for more technical details:"
+  read_publication: Read the publication
+  gallery: Gallery
+  previous: Previous project
+  next: Next project
+
+about:
+  experience: Experience
+  tech_stack: Tech stack
+  education: Education
+  primary: Primary
+  present: today
+
+contact:
+  heading: Let us connect
+  name: Name
+  email: Email address
+  message: Message
+  message_placeholder: Feel free to write in English, German, Spanish, Italian or even Catalan!
+  required: required
+  submit: Submit
+
+footer:
+  back_to_top: Back to top
+
+not_found:
+  title: Page not found
+  text: The requested page could not be found.
+  joke: "// That's fine, I get lost sometimes too"

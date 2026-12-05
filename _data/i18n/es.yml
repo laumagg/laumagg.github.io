@@ -1,0 +1,74 @@
+# UI strings in Spanish. Same keys as en.yml.
+# Draft translation: Laura reviews it in Phase 4.
+
+lang:
+  name: Español
+  switch_label: Idioma
+
+nav:
+  home: Laura Amaro, inicio
+  projects: Proyectos
+  work: Trabajo
+  lab: Lab
+  art: Arte
+  about: Sobre mí
+  contact: Contacto
+  menu_open: Abrir menú
+  menu_close: Cerrar menú
+
+home:
+  see_work: Ver proyectos
+  get_in_touch: Escríbeme
+  selected_work: Proyectos destacados
+  how_i_work: Cómo trabajo
+
+index:
+  work_title: Trabajo
+  lab_title: Lab
+  art_title: Arte
+
+project:
+  technologies: Tecnologías
+  platform: Plataforma
+  year: Año
+  location: Lugar
+  event: Evento
+  venue: Espacio
+  organisation: Organización
+  my_role: Mi rol
+  team_size: Tamaño del equipo
+  result: Resultado
+  medium: Medio
+  team: Equipo
+  artists: Artistas
+  developers: Desarrollo
+  collaborators: Colaboración
+  publication_intro: "Más detalles técnicos en nuestra publicación:"
+  read_publication: Leer la publicación
+  gallery: Galería
+  previous: Proyecto anterior
+  next: Proyecto siguiente
+
+about:
+  experience: Experiencia
+  tech_stack: Tecnologías
+  education: Formación
+  primary: Principal
+  present: actualidad
+
+contact:
+  heading: Hablemos
+  name: Nombre
+  email: Correo electrónico
+  message: Mensaje
+  message_placeholder: ¡Puedes escribirme en español, inglés, alemán, italiano o incluso catalán!
+  required: obligatorio
+  submit: Enviar
+
+footer:
+  back_to_top: Volver arriba
+
+not_found:
+  title: Página no encontrada
+  text: No se ha encontrado la página que buscas.
+  joke: "// No pasa nada, yo también me pierdo a veces"
