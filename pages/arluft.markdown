@@ -6,6 +6,7 @@ permalink: /projects/arluft/
 lang: en
 ref: arluft
 category: lab
+order: 60
 card:
   image: /uploads/cuts/arluft-thumb.jpeg
   orientation: vertical
@@ -37,6 +38,7 @@ team:
       role: Concept, development, and design
 
 gallery-media-path: /uploads/arluft
+gallery-orientation: vertical
 ---
 
 AR-Luft is a prototypical augmented reality application developed as part of a bachelor’s thesis. It visualizes air quality data from the Berlin Air Quality Monitoring Network (Berliner Luftgüte-Messnetz, BLUME) in an interactive and educational way.

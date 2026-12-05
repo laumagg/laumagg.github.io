@@ -6,6 +6,7 @@ permalink: /projects/ikrd/
 lang: en
 ref: ikrd
 category: work
+order: 30
 flagship: true
 card:
   image: /uploads/cuts/ikrd-thumb.png

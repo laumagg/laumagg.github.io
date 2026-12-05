@@ -6,6 +6,7 @@ permalink: /projects/aedw/
 lang: en
 ref: aedw
 category: art
+order: 20
 card:
   image: /uploads/headers/aedw2.png
 # Detail block: empty until Laura approves the values (content-proposals/)

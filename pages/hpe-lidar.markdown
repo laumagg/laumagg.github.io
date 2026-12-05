@@ -6,6 +6,7 @@ permalink: /projects/hpe-lidar/
 lang: en
 ref: hpe-lidar
 category: lab
+order: 10
 card:
   image: /uploads/cuts/master_thesis.png
 # Detail block: empty until Laura approves the values (content-proposals/)

@@ -6,6 +6,7 @@ permalink: /projects/soldersense/
 lang: en
 ref: soldersense
 category: lab
+order: 20
 card:
   image: /uploads/cuts/soldersense-thumb.jpeg
 # Detail block: empty until Laura approves the values (content-proposals/)

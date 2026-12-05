@@ -6,6 +6,7 @@ permalink: /projects/cpr/
 lang: en
 ref: cpr
 category: art
+order: 10
 card:
   image: /uploads/cuts/cpr_thumb.jpg
 # Detail block: empty until Laura approves the values (content-proposals/)

@@ -7,6 +7,7 @@ permalink: /projects/template/
 lang: en                  # en | es
 ref: template             # same value on the EN and ES version of this page
 category: work            # work | lab | art
+order: 50                 # position on the index page and in next/previous links (lower = first)
 flagship: true            # only on the 4 projects shown on the home page
 card:
   image: /uploads/cuts/template-thumb.jpg
@@ -43,6 +44,7 @@ team:
       role: role
 
 gallery-media-path: /uploads/template
+gallery-orientation: vertical   # optional, for portrait gallery images
 
 
 video:

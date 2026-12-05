@@ -6,6 +6,7 @@ permalink: /projects/smashtrash/
 lang: en
 ref: smashtrash
 category: lab
+order: 40
 card:
   image: /uploads/cuts/team-cut.jpg
 # Detail block: empty until Laura approves the values (content-proposals/)

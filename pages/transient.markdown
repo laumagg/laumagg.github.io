@@ -6,6 +6,7 @@ permalink: /projects/transient-exposure/
 lang: en
 ref: transient-exposure
 category: art
+order: 40
 card:
   image: /uploads/cuts/2-drum-te-cut.png
 # Detail block: empty until Laura approves the values (content-proposals/)

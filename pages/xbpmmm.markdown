@@ -6,6 +6,7 @@ permalink: /projects/xbpmmm/
 lang: en
 ref: xbpmmm
 category: art
+order: 30
 card:
   image: /uploads/cuts/xbpmmm-thumb.jpg
 # Detail block: empty until Laura approves the values (content-proposals/)

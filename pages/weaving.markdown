@@ -6,6 +6,7 @@ permalink: /projects/weaving-dreams/
 lang: en
 ref: weaving-dreams
 category: lab
+order: 50
 card:
   image: /uploads/cuts/weaving-dreams-thumb.jpg
   orientation: vertical
@@ -41,6 +42,7 @@ team:
       role: Content creation and concept
 
 gallery-media-path: /uploads/weaving
+gallery-orientation: vertical
 ---
 
 Weaving Dreams is an augmented reality learning game developed during the DIKE 2023 summer school in Kuching, Malaysia. The project focuses on the art of *Pua Kumbu* weaving on the island of Borneo, a traditional cotton textile used for sacred ceremonial purposes and healing rituals within the indigenous Iban community of Sarawak.

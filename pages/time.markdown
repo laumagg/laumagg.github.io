@@ -6,6 +6,7 @@ permalink: /projects/time-lab-interactive/
 lang: en
 ref: time-lab-interactive
 category: work
+order: 40
 flagship: true
 card:
   image: /uploads/cuts/timelab-thumb.jpg
