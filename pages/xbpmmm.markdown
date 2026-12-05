@@ -1,6 +1,17 @@
 ---
 layout: project
 permalink: /projects/xbpmmm/
+
+# Redesign fields: see ARCHITECTURE.md, "Project front matter"
+lang: en
+ref: xbpmmm
+category: art
+card:
+  image: /uploads/cuts/xbpmmm-thumb.jpg
+# Detail block: empty until Laura approves the values (content-proposals/)
+detail:
+  my-role:
+
 title: XBPMMM
 subtitle: A Travelogue of Morphing Bodies
 intro: An artistic and transgressive multiplayer virtual reality experience exploring embodied interaction, body politics, and performative transformation.

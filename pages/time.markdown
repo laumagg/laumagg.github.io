@@ -1,6 +1,22 @@
 ---
 layout: project
 permalink: /projects/time-lab-interactive/
+
+# Redesign fields: see ARCHITECTURE.md, "Project front matter"
+lang: en
+ref: time-lab-interactive
+category: work
+flagship: true
+card:
+  image: /uploads/cuts/timelab-thumb.jpg
+  outcome:
+  role-tag:
+# Detail block: empty until Laura approves the values (content-proposals/)
+detail:
+  my-role:
+  organisation:
+  team-size:
+
 title: Interactive<br>
   TiME Lab
 intro: A framework for co-located, multiplayer interactive experiences using real-time positional and pose tracking.

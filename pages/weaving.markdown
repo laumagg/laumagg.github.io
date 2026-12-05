@@ -1,6 +1,19 @@
 ---
 layout: project
 permalink: /projects/weaving-dreams/
+
+# Redesign fields: see ARCHITECTURE.md, "Project front matter"
+lang: en
+ref: weaving-dreams
+category: lab
+card:
+  image: /uploads/cuts/weaving-dreams-thumb.jpg
+  orientation: vertical
+# Detail block: empty until Laura approves the values (content-proposals/)
+detail:
+  my-role:
+  result:
+
 title: Weaving Dreams
 subtitle: Learning About Pua Kumbu
 intro: An augmented reality learning game introducing the cultural significance of Pua Kumbu weaving from the perspective of the indigenous Iban community.

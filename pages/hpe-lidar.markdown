@@ -1,6 +1,18 @@
 ---
 layout: project
 permalink: /projects/hpe-lidar/
+
+# Redesign fields: see ARCHITECTURE.md, "Project front matter"
+lang: en
+ref: hpe-lidar
+category: lab
+card:
+  image: /uploads/cuts/master_thesis.png
+# Detail block: empty until Laura approves the values (content-proposals/)
+detail:
+  my-role:
+  result:
+
 title: Master Thesis
 intro: Low-Latency Multi-User Pose Tracking in Audience-Driven 180° Projection under Dynamic Lighting
 header-image: /uploads/headers/hpe.png

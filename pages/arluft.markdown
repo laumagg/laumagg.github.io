@@ -1,6 +1,19 @@
 ---
 layout: project
 permalink: /projects/arluft/
+
+# Redesign fields: see ARCHITECTURE.md, "Project front matter"
+lang: en
+ref: arluft
+category: lab
+card:
+  image: /uploads/cuts/arluft-thumb.jpeg
+  orientation: vertical
+# Detail block: empty until Laura approves the values (content-proposals/)
+detail:
+  my-role:
+  result:
+
 title: AR-Luft
 subtitle: Bachelor's Thesis Prototype
 intro: Development of an interactive augmented reality visualization of Berlin’s air quality monitoring data for educational use.

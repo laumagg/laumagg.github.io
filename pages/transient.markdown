@@ -1,6 +1,17 @@
 ---
 layout: project
 permalink: /projects/transient-exposure/
+
+# Redesign fields: see ARCHITECTURE.md, "Project front matter"
+lang: en
+ref: transient-exposure
+category: art
+card:
+  image: /uploads/cuts/2-drum-te-cut.png
+# Detail block: empty until Laura approves the values (content-proposals/)
+detail:
+  my-role:
+
 title: Transient Exposure
 intro: An artistic mixed-reality installation combining physical artifacts, digital augmentation, and spatial sound to explore archival dance material.
 header-image: /uploads/headers/transient.png

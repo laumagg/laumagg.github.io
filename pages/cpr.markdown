@@ -1,6 +1,17 @@
 ---
 layout: project
 permalink: /projects/cpr/
+
+# Redesign fields: see ARCHITECTURE.md, "Project front matter"
+lang: en
+ref: cpr
+category: art
+card:
+  image: /uploads/cuts/cpr_thumb.jpg
+# Detail block: empty until Laura approves the values (content-proposals/)
+detail:
+  my-role:
+
 title: Choreographic
   Plant Room
 intro: An artistic, co-located, mixed reality experience linking live performance, spatial movement, and digital flora through augmented reality.

@@ -2,6 +2,23 @@
 layout: project
 published: false
 permalink: /projects/template/
+
+# Redesign fields: see ARCHITECTURE.md, "Project front matter"
+lang: en                  # en | es
+ref: template             # same value on the EN and ES version of this page
+category: work            # work | lab | art
+flagship: true            # only on the 4 projects shown on the home page
+card:
+  image: /uploads/cuts/template-thumb.jpg
+  orientation: vertical   # optional, for portrait images
+  outcome: One line on what the project achieved   # flagships only
+  role-tag: Product Owner                          # flagships only
+# Detail block: only values Laura has approved (content-proposals/)
+detail:
+  my-role: Lead developer
+  organisation: Organisation name   # work only
+  team-size: 6                      # work only
+  result: Won first prize           # lab only
 title: Title
 subtitle: subtitle
 intro: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.

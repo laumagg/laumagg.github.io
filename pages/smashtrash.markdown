@@ -1,6 +1,18 @@
 ---
 layout: project
 permalink: /projects/smashtrash/
+
+# Redesign fields: see ARCHITECTURE.md, "Project front matter"
+lang: en
+ref: smashtrash
+category: lab
+card:
+  image: /uploads/cuts/team-cut.jpg
+# Detail block: empty until Laura approves the values (content-proposals/)
+detail:
+  my-role:
+  result:
+
 title: Super <br>Smash Trash
 intro: A mixed-reality game created during MIT Reality Hack 2024 to visualize personal waste production and its collective impact.
 header-image: /uploads/headers/smashtrash-thumb.jpg

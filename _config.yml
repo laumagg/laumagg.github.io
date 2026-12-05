@@ -43,6 +43,19 @@ kramdown:
   auto_ids:       true
   toc_levels:     1..3
 logo: /uploads/logos/logo-LA-white-lightgrey-round-circle.png
+
+# Languages of the site. Every page sets `lang` (en | es) and `ref` in its
+# front matter; see ARCHITECTURE.md, "How i18n works".
+languages: ["en", "es"]
+default_lang: en
+
+# jekyll-seo-tag builds og:locale from page.lang ("en"), but Open Graph wants
+# the region form ("en_US"). Spanish pages override this with es_ES.
+defaults:
+  - scope:
+      path: ""
+    values:
+      locale: en_US
 # Files Jekyll must not build or publish.
 # In Jekyll 3.x this list *replaces* Jekyll's built-in defaults instead of
 # adding to them, so the defaults (Gemfile, vendor/, ...) are repeated here.

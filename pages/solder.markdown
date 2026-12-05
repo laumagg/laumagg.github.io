@@ -1,6 +1,18 @@
 ---
 layout: project
 permalink: /projects/soldersense/
+
+# Redesign fields: see ARCHITECTURE.md, "Project front matter"
+lang: en
+ref: soldersense
+category: lab
+card:
+  image: /uploads/cuts/soldersense-thumb.jpeg
+# Detail block: empty until Laura approves the values (content-proposals/)
+detail:
+  my-role:
+  result:
+
 title: SolderSense
 intro: A tutorial-based mixed-reality learning experience for practicing soldering fundamentals using a stylus-mapped virtual soldering iron.
 header-image: /uploads/headers/xrcc1.jpeg

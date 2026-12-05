@@ -1,6 +1,22 @@
 ---
 layout: project
 permalink: /projects/ikrd/
+
+# Redesign fields: see ARCHITECTURE.md, "Project front matter"
+lang: en
+ref: ikrd
+category: work
+flagship: true
+card:
+  image: /uploads/cuts/ikrd-thumb.png
+  outcome:
+  role-tag:
+# Detail block: empty until Laura approves the values (content-proposals/)
+detail:
+  my-role:
+  organisation:
+  team-size:
+
 title: IKRD
 subtitle: Interkulturelle Kompetenzen im Rettungsdienst
 intro: Research project exploring how VR-based training can help paramedics navigate cultural and language barriers in emergency care.

@@ -1,6 +1,17 @@
 ---
 layout: project
 permalink: /projects/aedw/
+
+# Redesign fields: see ARCHITECTURE.md, "Project front matter"
+lang: en
+ref: aedw
+category: art
+card:
+  image: /uploads/headers/aedw2.png
+# Detail block: empty until Laura approves the values (content-proposals/)
+detail:
+  my-role:
+
 title: Am Ende <br>der Welt
 intro: An artistic, co-located multiplayer mixed-reality experience blending live performance
 header-image: /uploads/headers/aedw2.png
