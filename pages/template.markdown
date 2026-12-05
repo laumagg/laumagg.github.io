@@ -1,5 +1,6 @@
 ---
 layout: project
+published: false
 permalink: /projects/template/
 title: Title
 subtitle: subtitle
