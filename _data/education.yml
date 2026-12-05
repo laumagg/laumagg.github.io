@@ -1,6 +1,5 @@
 # Education block for /about/, newest first. Same field rules as
 # experience.yml. Source: the 2026 CV (AUDIT.md section 6).
-# Whether the grade is shown on the page is still open (CONTENT_TODO.md).
 
 - start: "2022-10"
   end: "2026-04"
@@ -8,7 +7,6 @@
   degree:
     en: MSc Applied Computer Science, focus on Visual Computing
     es:
-  grade: "1.4"
   thesis:
     en: Evaluation of single-LiDAR-based human pose estimation algorithms for audience-driven immersive environments
     es:
@@ -20,7 +18,6 @@
   degree:
     en: BSc Environmental Computer Science
     es:
-  grade: "1.5"
   thesis:
     en: AR Air, an interactive AR display of Berlin's air quality data
     es:
