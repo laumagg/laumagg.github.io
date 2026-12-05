@@ -1,0 +1,104 @@
+# Experience timeline for /about/, newest first.
+#   start, end         "YYYY-MM". An empty end means the current role.
+#   role, location     per language (en / es)
+#   summary            per language, one list item per line on the page
+#   related_projects   refs of project pages (the `ref` in their front matter)
+#
+# Source: the 2026 CV (AUDIT.md section 6), wording unchanged. The Indra
+# entry is not in the CV yet; its summary comes from WEBSITE_PLAN.md.
+# Laura reviews and rewrites these in Phase 3. Spanish (es) is filled in Phase 4.
+
+- start: "2026-09"
+  end:
+  organisation: Indra (Defense, Centre of Excellence León)
+  location:
+    en: León, Spain
+    es: León, España
+  role:
+    en: Product Owner / Senior Engineer
+    es:
+  summary:
+    en:
+      - "Leads XR simulation and training products: an AI-driven helicopter rescue simulator and immersive tactical training for pairs."
+      - "Owns the vision, roadmap and backlog for a team of 5–6 developers plus a Scrum Master."
+    es:
+  related_projects: []
+
+- start: "2023-09"
+  end: "2026-08"
+  organisation: Fraunhofer Heinrich Hertz Institute (HHI)
+  location:
+    en: Berlin, Germany
+    es: Berlín, Alemania
+  role:
+    en: Graduate Research Assistant (Software Engineer)
+    es:
+  summary:
+    en:
+      - "Led technical coordination for a 10-person cross-functional team developing a two-phased VR training, implementing Scrum-based agile workflows (Unreal, C++, Unity, C#, Python, Web)"
+      - "Co-developed three VR simulation systems for enterprise clients, deployed and in active use across public centers (Unity, C#)"
+      - "Built a real-time multi-user tracking pipeline for immersive environments (Python, C++, DepthAI)"
+      - "Technical organizer of a 30-participant hackathon (TiME Hack) and coordinated the Girls' Day student program"
+    es:
+  related_projects: [ikrd, time-lab-interactive]
+
+- start: "2024-06"
+  end: "2025-03"
+  organisation: Self-employed
+  location:
+    en: Berlin, Germany
+    es: Berlín, Alemania
+  role:
+    en: Freelance XR Developer
+    es:
+  summary:
+    en:
+      - "Lead Developer and technical advisor for CPR, an interactive MR dance installation for HoloLens 2, delivered across three performances to 80 audience members (Unity, MRTK, Netcode, C#)"
+    es:
+  related_projects: [cpr]
+
+- start: "2023-07"
+  end: "2023-08"
+  organisation: ZAUBAR UG
+  location:
+    en: Berlin, Germany
+    es: Berlín, Alemania
+  role:
+    en: Augmented Reality Developer
+    es:
+  summary:
+    en:
+      - "Contributed to the development of an AR minigame for Android and iOS and internal custom packages (Unity, C#)"
+    es:
+  related_projects: []
+
+- start: "2022-12"
+  end: "2023-06"
+  organisation: HTW Berlin
+  location:
+    en: Berlin, Germany
+    es: Berlín, Alemania
+  role:
+    en: Graduate Research Assistant (Software Developer)
+    es:
+  summary:
+    en:
+      - "Co-developed Am Ende der Welt, a multi-player MR application for Meta Quest 2, presented at two public exhibitions (Unity, Netcode, C#)"
+    es:
+  related_projects: [aedw]
+
+- start: "2020-10"
+  end: "2022-11"
+  organisation: HTW Berlin
+  location:
+    en: Berlin, Germany
+    es: Berlín, Alemania
+  role:
+    en: Student Research Assistant including internship
+    es:
+  summary:
+    en:
+      - "Co-developed XBPMMM, a multi-player VR application for Meta Quest 2, presented at multiple venues (Unity, C#)"
+      - "Co-developed Transient Exposure, a MR installation for HoloLens 2, presented at a public exhibition (Unity, C#)"
+    es:
+  related_projects: [xbpmmm, transient-exposure]

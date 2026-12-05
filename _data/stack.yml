@@ -1,0 +1,67 @@
+# Tech stack for /about/, grouped by domain.
+#   name      group heading per language (en / es)
+#   tools     list of tags; primary: true marks the core tools
+# Source: AUDIT.md section 6 (2026 CV, project pages, Laura's answers).
+# Tool names are the same in every language.
+
+- name:
+    en: XR & engines
+    es: XR y motores
+  tools:
+    - { name: Unity (C#), primary: true }
+    - { name: Unreal Engine (C++), primary: true }
+    - { name: Meta Quest, primary: false }
+    - { name: HoloLens 2, primary: false }
+    - { name: MRTK, primary: false }
+    - { name: XR Interaction Toolkit, primary: false }
+    - { name: AR Foundation, primary: false }
+    - { name: ARCore, primary: false }
+    - { name: Meta Presence Platform, primary: false }
+    - { name: Oculus Integration, primary: false }
+    - { name: ShapesXR, primary: false }
+
+- name:
+    en: Networking & multi-user
+    es: Redes y multiusuario
+  tools:
+    - { name: Netcode, primary: false }
+    - { name: Mirror Networking, primary: false }
+    - { name: MQTT, primary: false }
+    - { name: ROS, primary: false }
+
+- name:
+    en: Languages
+    es: Lenguajes
+  tools:
+    - { name: C#, primary: true }
+    - { name: C++, primary: true }
+    - { name: Python, primary: true }
+
+- name:
+    en: Computer vision & sensing
+    es: Visión por computador y sensores
+  tools:
+    - { name: Real-time multi-user tracking (camera and LiDAR), primary: true }
+    - { name: DepthAI / RGB-D cameras, primary: false }
+
+- name:
+    en: Product & delivery
+    es: Producto y entrega
+  tools:
+    - { name: Scrum, primary: true }
+    - { name: Jira, primary: true }
+    - { name: Roadmap planning, primary: false }
+    - { name: Backlog ownership, primary: false }
+
+- name:
+    en: Tools & workflows
+    es: Herramientas y flujos de trabajo
+  tools:
+    - { name: "Git (GitHub, GitLab)", primary: false }
+    - { name: Blender, primary: false }
+    - { name: Mapbox, primary: false }
+    - { name: LLMs, primary: false }
+    - { name: Debugging, primary: false }
+    - { name: Refactoring, primary: false }
+    - { name: Performance optimization, primary: false }
+    - { name: FSMs, primary: false }

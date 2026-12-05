@@ -1,0 +1,14 @@
+# Bio and photo for /about/. Each paragraph is one list item.
+# Text fields are per language: field.en / field.es.
+
+photo:
+  src: "[Laura to provide]"
+  alt:
+    en: "[Laura to provide]"
+    es: "[Laura to provide]"
+
+paragraphs:
+  en:
+    - "[Laura to provide]"
+  es:
+    - "[Laura to provide]"
