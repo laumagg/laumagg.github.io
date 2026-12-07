@@ -41,9 +41,12 @@ project:
   gallery: Galería
 
 about:
-  experience: Experiencia
+  history: Trayectoria
+  branches:
+    education: formación
+    work: trabajo
+    lab: lab
   tech_stack: Tecnologías
-  education: Formación
   primary: Principal
   present: actualidad
 

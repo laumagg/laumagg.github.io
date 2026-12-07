@@ -22,8 +22,8 @@ _data/
   navigation.yml       Main navigation and the Projects submenu
   social-media.yml     LinkedIn (contact page)
   bio.yml              About: bio paragraphs and photo
-  experience.yml       About: experience timeline
-  education.yml        About: education block
+  experience.yml       About: work branch of the history graph
+  education.yml        About: education branch of the history graph
   stack.yml            About: tech stack groups
 _layouts/              Page templates (see below)
 _includes/             Reusable HTML pieces, one per component
@@ -79,7 +79,7 @@ Each include starts with a comment block describing its parameters and usage.
 | `project-publication.html` | – | project |
 | `gallery.html` | `folder`, `orientation` (optional) | project |
 | `contact-form.html` | – | contact |
-| `timeline-item.html` | `title`, `org`, `location`, `start`, `end`, `lines`, `related` | about (experience and education) |
+| `git-graph.html` | none | about: lab pages (`category: lab`, by `year`), education (`education.yml`) and work (`experience.yml`) as one `git log --graph`-style history. Lab and work fork off education; education merges into work when it ends. Art projects are left out (they belong to the jobs listed), and so are theses (lab pages an education entry links to). New entries appear automatically |
 | `stack-groups.html` | `groups` | about |
 
 ## Styles
@@ -95,7 +95,7 @@ Each include starts with a comment block describing its parameters and usage.
 - **Tags:** highlighted tags are off-white with a primary outline; the others have no fill (secondary outline, off-white on secondary sections).
 - **Asides** like the image credits and the 404 joke (`// …`) are small italic body text in the primary colour. No monospace font.
 - **Look:** a "technical drawing" style, from La Playa and Lauren Waller references Laura liked:
-  - No divider lines anywhere (Laura): header, footer, sections, the detail block, the timeline and the lists are separated by space and background colour only.
+  - No divider lines anywhere (Laura): header, footer, sections, the detail block, the history graph's text and the lists are separated by space and background colour only.
   - Big Bruno Ace titles (`h1` uses `--step-6`, `h2` `--step-4`) against small uppercase labels (`--tracking-caps`). `--step-6` has a 2.25rem floor so the longest words (~6.9em wide) fit a 320px phone.
   - `.section--surface`: secondary-colour section, used for the contact page and the About tech stack.
 

@@ -2,9 +2,10 @@
 layout: base
 ---
 {% comment %}
-  about: bio with photo, experience timeline, education and tech stack.
+  about: bio with photo, history (education, experience and art projects as
+  a git graph) and tech stack.
   All content comes from _data/ (bio.yml, experience.yml, education.yml,
-  stack.yml); headings from i18n.
+  stack.yml) and the art project pages; headings from i18n.
 {% endcomment %}
 {%- assign t = site.data.i18n[page.lang].about -%}
 {%- assign bio = site.data.bio -%}
@@ -24,26 +25,10 @@ layout: base
   {%- endif %}
 </section>
 
-<section class="section" aria-labelledby="experience-title">
+<section class="section" aria-labelledby="history-title">
   <div class="container container--narrow">
-    <h2 class="section__title animate-on-view" id="experience-title">{{ t.experience }}</h2>
-    <ol class="timeline">
-      {%- for entry in site.data.experience %}
-      {% include timeline-item.html title=entry.role org=entry.organisation location=entry.location start=entry.start end=entry.end lines=entry.summary related=entry.related_projects %}
-      {%- endfor %}
-    </ol>
-  </div>
-</section>
-
-<section class="section" aria-labelledby="education-title">
-  <div class="container container--narrow">
-    <h2 class="section__title animate-on-view" id="education-title">{{ t.education }}</h2>
-    <ol class="timeline">
-      {%- for entry in site.data.education %}
-      {%- assign related = entry.related_project | split: "," %}
-      {% include timeline-item.html title=entry.degree org=entry.institution start=entry.start end=entry.end lines=entry.thesis related=related %}
-      {%- endfor %}
-    </ol>
+    <h2 class="section__title animate-on-view" id="history-title">{{ t.history }}</h2>
+    {% include git-graph.html %}
   </div>
 </section>
 

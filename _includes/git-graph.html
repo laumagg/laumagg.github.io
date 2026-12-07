@@ -1,0 +1,168 @@
+{% comment %}
+  git-graph: education, experience and lab projects as one history drawn
+  like `git log --graph`, newest first. Three branches, left to right:
+    lab        pages with category: lab     forks off education
+    education  _data/education.yml          merges into work when it ends
+    work       _data/experience.yml         forks off education; still open
+  Art projects are left out: they are part of the jobs already listed. So
+  are theses: lab pages that an education entry links to (related_project).
+  Each entry is a commit (a dot on its branch). A branch's line runs from its
+  first commit to its end date. Nothing to edit here: new entries in those
+  files, or new lab pages, appear automatically.
+
+  Lab pages have only a year, so they sort below the jobs that started in the
+  same year.
+
+  Usage: {% include git-graph.html %}
+{% endcomment %}
+{%- assign lang = page.lang -%}
+{%- assign fallback = site.default_lang -%}
+{%- assign t = site.data.i18n[lang].about -%}
+{%- assign lab_pages = site.pages | where: "category", "lab" | where: "lang", lang -%}
+
+{%- comment -%} 1. One sort key per commit: "date|branch|id". {%- endcomment -%}
+{%- assign keys = "" | split: "" -%}
+{%- assign edu_start = "9999" -%}{%- assign edu_end = "0000" -%}
+{%- for entry in site.data.education -%}
+  {%- capture key -%}{{ entry.start }}|education|{{ forloop.index0 }}{%- endcapture -%}
+  {%- assign keys = keys | push: key -%}
+  {%- if entry.start < edu_start -%}{%- assign edu_start = entry.start -%}{%- endif -%}
+  {%- if entry.end == nil or entry.end == "" -%}{%- assign edu_end = "9999" -%}
+  {%- elsif entry.end > edu_end -%}{%- assign edu_end = entry.end -%}{%- endif -%}
+{%- endfor -%}
+{%- assign work_start = "9999" -%}{%- assign work_end = "0000" -%}
+{%- for entry in site.data.experience -%}
+  {%- capture key -%}{{ entry.start }}|work|{{ forloop.index0 }}{%- endcapture -%}
+  {%- assign keys = keys | push: key -%}
+  {%- if entry.start < work_start -%}{%- assign work_start = entry.start -%}{%- endif -%}
+  {%- if entry.end == nil or entry.end == "" -%}{%- assign work_end = "9999" -%}
+  {%- elsif entry.end > work_end -%}{%- assign work_end = entry.end -%}{%- endif -%}
+{%- endfor -%}
+{%- assign lab_start = "9999" -%}{%- assign lab_end = "0000" -%}
+{%- assign thesis_refs = site.data.education | map: "related_project" -%}
+{%- for p in lab_pages -%}
+  {%- if thesis_refs contains p.ref -%}{%- continue -%}{%- endif -%}
+  {%- capture date -%}{{ p.year }}-00{%- endcapture -%}
+  {%- capture key -%}{{ date }}|lab|{{ p.ref }}{%- endcapture -%}
+  {%- assign keys = keys | push: key -%}
+  {%- if date < lab_start -%}{%- assign lab_start = date -%}{%- endif -%}
+  {%- if date > lab_end -%}{%- assign lab_end = date -%}{%- endif -%}
+{%- endfor -%}
+{%- assign rows = keys | sort | reverse -%}
+{%- assign last = rows.size | minus: 1 -%}
+
+{%- comment -%}
+  2. Branches, left to right. fork: branch it starts from (-1 = none);
+  merge: branch it ends in (-1 = none; it just stops).
+{%- endcomment -%}
+{%- assign names = "lab,education,work" | split: "," -%}
+{%- capture starts -%}{{ lab_start }},{{ edu_start }},{{ work_start }}{%- endcapture -%}
+{%- capture ends -%}{{ lab_end }},{{ edu_end }},{{ work_end }}{%- endcapture -%}
+{%- assign starts = starts | split: "," -%}
+{%- assign ends = ends | split: "," -%}
+{%- assign forks = "1,-1,1" | split: "," -%}
+{%- assign merges = "-1,2,-1" | split: "," -%}
+
+<ol class="git-graph" style="--git-lanes: {{ names.size }}">
+  {%- for row in rows %}
+  {%- assign i = forloop.index0 -%}
+  {%- assign parts = row | split: "|" -%}
+  {%- assign date = parts[0] -%}
+  {%- assign branch = parts[1] -%}
+  {%- assign id = parts[2] -%}
+  {%- assign index = id | plus: 0 -%}
+  {%- assign prev_date = "" -%}{%- assign next_date = "" -%}
+  {%- if i > 0 -%}{%- assign prev_i = i | minus: 1 -%}{%- assign prev = rows[prev_i] | split: "|" -%}{%- assign prev_date = prev[0] -%}{%- endif -%}
+  {%- if i < last -%}{%- assign next = rows[forloop.index] | split: "|" -%}{%- assign next_date = next[0] -%}{%- endif %}
+  <li class="git-graph__row">
+    <div class="git-graph__graph" aria-hidden="true">
+      {%- for name in names %}
+      {%- assign lane = forloop.index0 -%}
+      {%- assign start = starts[lane] -%}
+      {%- assign end = ends[lane] -%}
+      {%- assign fork = forks[lane] | plus: 0 -%}
+      {%- assign merge = merges[lane] | plus: 0 -%}
+      {%- if date >= start and date <= end -%}
+        {%- comment -%} Line above the dot: continues up (into the merge curve of the row above, if any), or (open branch on the top row) runs off the top. {%- endcomment -%}
+        {%- if prev_date != "" and prev_date <= end or prev_date != "" and merge >= 0 -%}
+      <span class="git-graph__line git-graph__line--above git-graph__line--{{ name }}" style="--lane: {{ lane }}"></span>
+        {%- elsif end == "9999" -%}
+      <span class="git-graph__line git-graph__line--above git-graph__line--open git-graph__line--{{ name }}" style="--lane: {{ lane }}"></span>
+        {%- endif -%}
+        {%- comment -%} Line below the dot: continues down, or forks off its parent. {%- endcomment -%}
+        {%- if next_date != "" and next_date >= start -%}
+      <span class="git-graph__line git-graph__line--below git-graph__line--{{ name }}" style="--lane: {{ lane }}"></span>
+        {%- elsif fork >= 0 -%}
+      {%- assign left = fork | at_most: lane -%}{%- assign span = fork | minus: lane | abs %}
+      {%- comment -%} The path runs from this branch's dot (top) to its parent (bottom), mirrored when the parent is on the right. {%- endcomment -%}
+      {%- if fork > lane -%}{%- assign path = "M0 0 C0 .6 1 .4 1 1" -%}{%- else -%}{%- assign path = "M1 0 C1 .6 0 .4 0 1" -%}{%- endif %}
+      <svg class="git-graph__curve git-graph__curve--fork git-graph__curve--{{ name }}" style="--left: {{ left }}; --span: {{ span }}" viewBox="0 0 1 1" preserveAspectRatio="none"><path d="{{ path }}" vector-effect="non-scaling-stroke"/></svg>
+        {%- endif -%}
+      {%- elsif merge >= 0 and next_date != "" and next_date >= start and next_date <= end -%}
+        {%- comment -%} The branch ended after this row's date: it merges in at the bottom of this row. {%- endcomment -%}
+        {%- assign left = merge | at_most: lane -%}{%- assign span = merge | minus: lane | abs %}
+      <svg class="git-graph__curve git-graph__curve--merge git-graph__curve--{{ name }}" style="--left: {{ left }}; --span: {{ span }}" viewBox="0 0 1 1" preserveAspectRatio="none"><path d="M1 0 C1 .6 0 .4 0 1" vector-effect="non-scaling-stroke"/></svg>
+      {%- endif -%}
+      {%- endfor %}
+      {%- case branch -%}{%- when "lab" -%}{%- assign dot_lane = 0 -%}{%- when "education" -%}{%- assign dot_lane = 1 -%}{%- else -%}{%- assign dot_lane = 2 -%}{%- endcase %}
+      <span class="git-graph__dot git-graph__dot--{{ branch }}" style="--lane: {{ dot_lane }}"></span>
+    </div>
+
+    {%- comment -%} The commit itself. {%- endcomment -%}
+    {%- assign link = nil -%}{%- assign related = nil -%}{%- assign location = nil -%}
+    {%- case branch -%}
+      {%- when "lab" -%}
+        {%- assign p = lab_pages | where: "ref", id | first -%}
+        {%- assign years = p.year -%}
+        {%- assign title = p.title | strip_html | strip_newlines -%}
+        {%- assign link = p.url -%}
+        {%- assign org = p.event -%}
+        {%- assign location = p.location -%}
+        {%- assign lines = p.intro -%}
+      {%- else -%}
+        {%- if branch == "work" -%}
+          {%- assign entry = site.data.experience[index] -%}
+          {%- assign title = entry.role[lang] | default: entry.role[fallback] -%}
+          {%- assign org = entry.organisation -%}
+          {%- assign location = entry.location[lang] | default: entry.location[fallback] -%}
+          {%- assign lines = entry.summary[lang] | default: entry.summary[fallback] -%}
+          {%- assign related = entry.related_projects -%}
+        {%- else -%}
+          {%- assign entry = site.data.education[index] -%}
+          {%- assign title = entry.degree[lang] | default: entry.degree[fallback] -%}
+          {%- assign org = entry.institution -%}
+          {%- assign lines = entry.thesis[lang] | default: entry.thesis[fallback] -%}
+          {%- assign related = entry.related_project | split: "," -%}
+        {%- endif -%}
+        {%- assign start_year = entry.start | slice: 0, 4 -%}
+        {%- if entry.end -%}{%- assign end_year = entry.end | slice: 0, 4 -%}{%- else -%}{%- assign end_year = t.present -%}{%- endif -%}
+        {%- capture years -%}{{ start_year }}{% if end_year != start_year %} – {{ end_year }}{% endif %}{%- endcapture -%}
+    {%- endcase %}
+    <div class="git-graph__content animate-on-view">
+      <p class="git-graph__meta">{{ years }} · <span class="git-graph__branch">{{ t.branches[branch] }}</span></p>
+      <h3 class="git-graph__title">{% if link %}<a href="{{ link | relative_url }}">{{ title }}</a>{% else %}{{ title }}{% endif %}</h3>
+      {%- if org or location %}
+      <p class="git-graph__org">{{ org }}{% if org and location %} · {% endif %}{% if location %}<span class="git-graph__location">{{ location }}</span>{% endif %}</p>
+      {%- endif %}
+      {%- if lines %}
+      <ul class="git-graph__lines">
+        {%- for line in lines %}
+        <li>{{ line }}</li>
+        {%- endfor %}
+      </ul>
+      {%- endif %}
+      {%- if related and related.size > 0 %}
+      <ul class="git-graph__related">
+        {%- for ref in related %}
+        {%- assign related_page = site.pages | where: "ref", ref | where: "lang", lang | first %}
+        {%- unless related_page %}{% assign related_page = site.pages | where: "ref", ref | where: "lang", fallback | first %}{% endunless %}
+        {%- if related_page %}
+        <li><a href="{{ related_page.url | relative_url }}">{{ related_page.title | strip_html }}</a></li>
+        {%- endif %}
+        {%- endfor %}
+      </ul>
+      {%- endif %}
+    </div>
+  </li>
+  {%- endfor %}
+</ol>

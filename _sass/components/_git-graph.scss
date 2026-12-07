@@ -1,0 +1,129 @@
+// Git graph on About: lab projects, education and work drawn like `git log --graph`.
+// Left: the graph (one lane per branch); right: the commit text.
+// Only four colours exist, so branches differ by line colour and dot shape:
+//   lab        primary line, rounded-square dot
+//   education  off-white line, ring dot
+//   work       primary line, round dot
+// Each row's graph stretches to the row's full height and rows have no gap,
+// so the lines of consecutive rows join up.
+
+.git-graph {
+  --lane-w: 1.5rem;     // width of one branch lane
+  --dot-y: 0.7rem;      // dot centre, measured from the row top (level with the meta line)
+  --dot: 0.75rem;       // dot size
+  --stroke: 2px;
+  --curve-h: 2.5rem;    // height of a fork or merge curve
+
+  list-style: none;
+  padding: 0;
+
+  @media (min-width: $bp-md) {
+    --lane-w: 2rem;
+  }
+}
+
+.git-graph__row {
+  display: grid;
+  grid-template-columns: calc(var(--git-lanes) * var(--lane-w)) 1fr;
+  gap: var(--space-m);
+}
+
+.git-graph__graph {
+  position: relative;
+}
+
+// Straight line segments, centred in their lane.
+.git-graph__line {
+  position: absolute;
+  left: calc(var(--lane) * var(--lane-w) + (var(--lane-w) - var(--stroke)) / 2);
+  width: var(--stroke);
+  background: var(--color-primary);
+
+  &--above { top: 0; height: var(--dot-y); }
+  &--below { top: var(--dot-y); bottom: 0; }
+
+  // Still-open branch on the top row: the line fades out upwards.
+  &--open { -webkit-mask: linear-gradient(transparent, #000); mask: linear-gradient(transparent, #000); }
+
+  &--education { background: var(--color-off-white); }
+}
+
+// Fork and merge curves between two lanes (the path is set in git-graph.html).
+.git-graph__curve {
+  position: absolute;
+  left: calc(var(--left) * var(--lane-w) + var(--lane-w) / 2);
+  width: calc(var(--span) * var(--lane-w));
+  overflow: visible;
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-width: var(--stroke);
+
+  &--merge { bottom: 0; height: var(--curve-h); }  // at the foot of the row above the branch's last row
+  &--fork { top: var(--dot-y); height: var(--curve-h); }
+
+  &--education { stroke: var(--color-off-white); }
+}
+
+.git-graph__dot {
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--dot-y) - var(--dot) / 2);
+  left: calc(var(--lane) * var(--lane-w) + (var(--lane-w) - var(--dot)) / 2);
+  width: var(--dot);
+  height: var(--dot);
+  border: var(--stroke) solid var(--color-primary);
+  border-radius: 50%;
+  background: var(--color-primary);
+
+  &--education { background: var(--color-off-white); }
+  &--lab { border-radius: 3px; }
+}
+
+.git-graph__content {
+  padding-bottom: var(--space-xl);
+  min-width: 0;
+}
+
+.git-graph__meta {
+  color: var(--color-muted);
+  font-size: var(--step--1);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-caps);
+  font-variant-numeric: tabular-nums;
+}
+
+.git-graph__branch {
+  text-transform: uppercase;
+}
+
+.git-graph__title {
+  margin-top: var(--space-3xs);
+}
+
+.git-graph__org {
+  color: var(--color-ink);
+  font-weight: var(--weight-medium);
+}
+
+.git-graph__location {
+  color: var(--color-muted);
+  font-weight: var(--weight-regular);
+}
+
+.git-graph__lines {
+  margin-top: var(--space-xs);
+  padding-left: var(--space-s);
+
+  li + li {
+    margin-top: var(--space-3xs);
+  }
+}
+
+.git-graph__related {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3xs) var(--space-m);
+  margin-top: var(--space-xs);
+  font-size: var(--step--1);
+  font-weight: var(--weight-medium);
+}

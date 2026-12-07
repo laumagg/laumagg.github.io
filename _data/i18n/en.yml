@@ -42,9 +42,12 @@ project:
   gallery: Gallery
 
 about:
-  experience: Experience
+  history: History
+  branches:
+    education: education
+    work: work
+    lab: lab
   tech_stack: Tech stack
-  education: Education
   primary: Primary
   present: today
 
