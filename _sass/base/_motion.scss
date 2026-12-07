@@ -1,3 +1,47 @@
+// Site motion: the bottom-to-top page wipe, the bottom-to-top hover fill of
+// menu rows, and the blur-in of elements scrolling into view. Everything here
+// is switched off for visitors who prefer reduced motion.
+
+// Page transitions --------------------------------------------------------
+// When following a link inside the site, the new page is revealed from the
+// bottom edge to the top, so its background colour rises over the old one. Uses cross-document View Transitions: browsers without support
+// (Firefox for now) simply change page as before.
+// The opt-in itself (@view-transition) is an inline <style> in
+// _layouts/base.html; here are only the animations.
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) {
+    animation: none;
+  }
+
+  ::view-transition-new(root) {
+    animation: page-wipe var(--duration-page) var(--ease-in-out) both;
+  }
+}
+
+@keyframes page-wipe {
+  from { clip-path: inset(100% 0 0 0); }
+  to { clip-path: inset(0); }
+}
+
+// Hover fill for menu rows (home word menu, project lists): the hover
+// colour rises from the bottom edge to the top instead of appearing at
+// once, like the page wipe. Drawn as a background image whose height
+// animates.
+@mixin fill-from-bottom {
+  background: linear-gradient(var(--color-hover-bg), var(--color-hover-bg)) no-repeat bottom / 100% 0%;
+  transition: background-size var(--duration-base) var(--ease-out), color var(--duration-base) var(--ease-out);
+
+  &:hover {
+    background-size: 100% 100%;
+    color: var(--color-hover-text);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+// Blur-in -------------------------------------------------------------------
 // Blur-in when an element scrolls into view: it fades in, rises and
 // sharpens. reveal-on-scroll.js marks
 // elements that start below the screen as .is-pending and removes the class

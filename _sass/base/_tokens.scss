@@ -118,6 +118,8 @@ $bp-lg: 64rem;   // ~1024px: wide layouts (two-column hero, About grid)
   --duration-fast: 150ms;
   --duration-base: 300ms;
   --duration-slow: 900ms;
+  --duration-page: 900ms;        // colour wipe between pages
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);  // even sweep, slow at both ends
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
   --reveal-distance: 1.25rem;
   --reveal-blur: 8px;            // elements sharpen into place as they appear

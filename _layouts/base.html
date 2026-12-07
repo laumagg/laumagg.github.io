@@ -8,6 +8,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  {%- comment -%} Opt in to page transitions (wipe styles in _sass/base/_motion.scss). Inline so Chrome sees it before the stylesheet arrives; in the stylesheet alone the transition is often skipped. {%- endcomment %}
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
   {% seo %}
   {%- include hreflang.html %}
 
