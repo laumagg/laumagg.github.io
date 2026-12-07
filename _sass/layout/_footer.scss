@@ -1,8 +1,17 @@
 // Site footer: copyright, profile links, back-to-top link.
 
+// Space above the footer, except when the page ends with a coloured
+// section (the contact page, the About page's stack): that one meets the
+// footer directly.
+.page__main {
+  padding-bottom: var(--space-3xl);
+
+  &:has(> .section--surface:last-child) {
+    padding-bottom: 0;
+  }
+}
+
 .site-footer {
-  margin-top: var(--space-3xl);
-  border-top: var(--border-thin) solid var(--color-line);
   color: var(--color-muted);
   font-size: var(--step--1);
 }
@@ -13,7 +22,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-s) var(--space-l);
-  padding-block: var(--space-l);
+  padding-block: var(--space-xs);
 }
 
 .site-footer__top {

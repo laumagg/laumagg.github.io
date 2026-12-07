@@ -2,41 +2,30 @@
 layout: base
 ---
 {% comment %}
-  home: the home page. Sections: hero, selected work (flagship projects),
-  how I work (pillars), contact. All text comes from the page's front
-  matter (hero, pillars, contact_intro) and from i18n.
+  home: a minimal word menu. The tagline and the subtitle (positioning)
+  from the page's front matter, then big links to every main page, in the
+  order of _data/navigation.yml. Project pages (Work, Lab, Art) show how
+  many projects they hold.
 {% endcomment %}
-{%- assign t = site.data.i18n[page.lang].home -%}
-{%- include page-url.html ref="work" -%}
-{%- assign flagships = site.pages | where: "layout", "project" | where: "lang", page.lang | where: "flagship", true | sort: "order" -%}
+{%- assign t = site.data.i18n[page.lang] -%}
+{%- assign nav_items = site.data.navigation.projects | concat: site.data.navigation.main -%}
 
-<section class="home-hero container">
-  <div class="home-hero__text">
-    <h1 class="home-hero__heading">
-      <span class="home-hero__name">{{ site.title }}</span>
-      <span class="home-hero__tagline">{{ page.hero.tagline }}</span>
-    </h1>
-    <p class="home-hero__positioning">{{ page.hero.positioning }}</p>
-    <div class="home-hero__actions">
-      <a class="button" href="{{ page_url | relative_url }}">{{ t.see_work }}</a>
-      <a class="button button--secondary" href="#contact">{{ t.get_in_touch }}</a>
-    </div>
-  </div>
-  <img class="home-hero__photo" src="{{ page.hero.photo | relative_url }}" alt="{{ page.hero.photo_alt }}">
+<section class="home container">
+  <h1 class="home__tagline">{{ page.hero.tagline }}</h1>
+  <p class="home__positioning">{{ page.hero.positioning }}</p>
+
+  <nav class="word-menu" aria-label="{{ t.home.menu }}">
+    <ol class="word-menu__list">
+      {%- for item in nav_items %}
+      {%- include page-url.html ref=item.ref %}
+      {%- assign count = site.pages | where: "layout", "project" | where: "category", item.ref | where: "lang", page.lang | size %}
+      <li class="word-menu__item">
+        <a class="word-menu__link" href="{{ page_url | relative_url }}">
+          <span class="word-menu__word">{{ t.nav[item.key] }}</span>
+          {%- if count > 0 %}<span class="word-menu__count">{{ count | prepend: "0" | slice: -2, 2 }}</span>{% endif %}
+        </a>
+      </li>
+      {%- endfor %}
+    </ol>
+  </nav>
 </section>
-
-<section class="section" aria-labelledby="selected-work-title">
-  <div class="container">
-    <h2 class="section__title" id="selected-work-title">{{ t.selected_work }}</h2>
-    {% include project-grid.html projects=flagships size="large" %}
-  </div>
-</section>
-
-<section class="section" aria-labelledby="how-i-work-title">
-  <div class="container">
-    <h2 class="section__title" id="how-i-work-title">{{ t.how_i_work }}</h2>
-    {% include pillars.html items=page.pillars %}
-  </div>
-</section>
-
-{% include contact-section.html intro=page.contact_intro %}

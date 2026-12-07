@@ -5,6 +5,7 @@ body {
   color: var(--color-text);
   font-family: var(--font-body);
   font-size: var(--step-0);
+  font-weight: var(--weight-light);
   line-height: var(--leading-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -13,14 +14,26 @@ body {
 
 h1, h2, h3, h4 {
   color: var(--color-ink);
-  font-family: var(--font-display);
-  font-weight: var(--weight-regular);
+  font-family: var(--font-body);
+  font-weight: var(--weight-medium);
   line-height: var(--leading-tight);
   text-wrap: balance;
 }
 
-h1 { font-size: var(--step-5); }
-h2 { font-size: var(--step-3); }
+// Main titles: display font in the main accent, as on the old site.
+h1, h2 {
+  color: var(--color-accent);
+  font-family: var(--font-display);
+  font-weight: var(--weight-regular);
+  overflow-wrap: break-word;  // safety net for very long words on small screens
+}
+
+h1 {
+  font-size: var(--step-6);
+  line-height: var(--leading-display);
+}
+
+h2 { font-size: var(--step-4); }
 h3 { font-size: var(--step-1); }
 h4 { font-size: var(--step-0); }
 
@@ -36,7 +49,6 @@ a {
   transition: color var(--duration-fast) ease, text-decoration-thickness var(--duration-fast) ease;
 
   &:hover {
-    color: var(--color-ink);
     text-decoration-thickness: var(--border-thick);
   }
 }
@@ -47,8 +59,8 @@ a {
 }
 
 ::selection {
-  background: var(--color-accent-soft);
-  color: var(--color-ink);
+  background: var(--color-hover-bg);
+  color: var(--color-hover-text);
 }
 
 // Text written as Markdown in page bodies (project texts, bio).

@@ -1,8 +1,8 @@
-// Contact section on the home page: invitation and links next to the form.
+// Contact page: invitation and links next to the form, on a
+// secondary-colour block that fills the page down to the footer.
 
 .contact {
-  margin-top: var(--space-2xl);
-  scroll-margin-top: var(--header-height);
+  min-height: calc(100vh - var(--header-height));
 }
 
 .contact__inner {
@@ -13,6 +13,10 @@
     grid-template-columns: 2fr 3fr;  // form gets a bit more room than the text
     align-items: start;
   }
+}
+
+.contact__title {
+  font-size: var(--step-5);
 }
 
 .contact__text {

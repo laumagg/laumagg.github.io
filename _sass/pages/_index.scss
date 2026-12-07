@@ -1,9 +1,62 @@
-// Work / Lab / Art index pages: page title above the card grid.
+// Work / Lab / Art: page title and intro on the left, project names in
+// huge type on the right. On desktop the left column stays in view while
+// the list scrolls.
 
-.page-header {
-  padding-block: var(--space-2xl) var(--space-xl);
+.project-index {
+  display: grid;
+  gap: var(--space-xl);
+  padding-block: var(--space-2xl) var(--space-3xl);
+
+  @media (min-width: $bp-lg) {
+    grid-template-columns: 1fr 2fr;
+    align-items: start;
+  }
 }
 
-.page-header__intro {
+.project-index__intro {
+  @media (min-width: $bp-lg) {
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-l));
+  }
+}
+
+// The page title is a normal h1 (big Bruno Ace, like About).
+
+.project-index__text {
   margin-top: var(--space-s);
+}
+
+.project-list__link {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  padding: var(--space-m) var(--space-2xs);
+  border-radius: var(--radius);
+  color: var(--color-accent);
+  text-decoration: none;
+  transition: background-color var(--duration-fast) ease;
+
+  &:hover {
+    background: var(--color-hover-bg);
+    color: var(--color-hover-text);
+  }
+}
+
+.project-list__name {
+  font-family: var(--font-display);
+  font-size: var(--step-4);
+  line-height: var(--leading-display);
+  overflow-wrap: break-word;
+}
+
+.project-list__meta {
+  color: var(--color-muted);
+  font-size: var(--step--1);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+
+  .project-list__link:hover & {
+    color: var(--color-hover-text);
+  }
 }

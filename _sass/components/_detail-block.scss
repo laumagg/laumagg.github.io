@@ -6,7 +6,6 @@
   grid-template-columns: repeat(auto-fill, minmax(var(--grid-min-detail), 1fr));
   gap: var(--space-m) var(--space-l);
   padding-block: var(--space-l);
-  border-block: var(--border-thin) solid var(--color-line);
 }
 
 .detail-block__row--wide {

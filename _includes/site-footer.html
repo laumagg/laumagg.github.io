@@ -1,5 +1,6 @@
 {% comment %}
-  site-footer: copyright, profile links and a "back to top" link.
+  site-footer: copyright year and a "back to top" link. The name and
+  LinkedIn are left out on purpose (Laura); LinkedIn is on the contact page.
 
   Parameters: none.
   Usage: {% include site-footer.html %}  (only in _layouts/base.html)
@@ -7,8 +8,7 @@
 {%- assign t = site.data.i18n[page.lang] -%}
 <footer class="site-footer">
   <div class="site-footer__inner container">
-    <p class="site-footer__copyright">© {{ site.time | date: "%Y" }} {{ site.title }}</p>
-    {% include social-links.html modifier="footer" %}
+    <p class="site-footer__copyright">© {{ site.time | date: "%Y" }}</p>
     <a class="site-footer__top" href="#top">{{ t.footer.back_to_top }}</a>
   </div>
 </footer>

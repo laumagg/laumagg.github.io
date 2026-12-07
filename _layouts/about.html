@@ -26,7 +26,7 @@ layout: base
 
 <section class="section" aria-labelledby="experience-title">
   <div class="container container--narrow">
-    <h2 class="section__title" id="experience-title">{{ t.experience }}</h2>
+    <h2 class="section__title animate-on-view" id="experience-title">{{ t.experience }}</h2>
     <ol class="timeline">
       {%- for entry in site.data.experience %}
       {% include timeline-item.html title=entry.role org=entry.organisation location=entry.location start=entry.start end=entry.end lines=entry.summary related=entry.related_projects %}
@@ -37,7 +37,7 @@ layout: base
 
 <section class="section" aria-labelledby="education-title">
   <div class="container container--narrow">
-    <h2 class="section__title" id="education-title">{{ t.education }}</h2>
+    <h2 class="section__title animate-on-view" id="education-title">{{ t.education }}</h2>
     <ol class="timeline">
       {%- for entry in site.data.education %}
       {%- assign related = entry.related_project | split: "," %}
@@ -49,7 +49,7 @@ layout: base
 
 <section class="section section--surface" aria-labelledby="stack-title">
   <div class="container">
-    <h2 class="section__title" id="stack-title">{{ t.tech_stack }}</h2>
+    <h2 class="section__title animate-on-view" id="stack-title">{{ t.tech_stack }}</h2>
     {% include stack-groups.html groups=site.data.stack %}
   </div>
 </section>

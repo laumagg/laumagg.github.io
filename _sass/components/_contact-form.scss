@@ -8,16 +8,23 @@
 .contact-form__label {
   display: block;
   margin-bottom: var(--space-3xs);
-  color: var(--color-ink);
+  color: inherit;
   font-weight: var(--weight-medium);
 }
 
 .contact-form__input {
   width: 100%;
   padding: var(--space-xs) var(--space-s);
-  background: var(--color-bg);
+  background: var(--color-off-white);  // fields stay off-white on every theme
   border: var(--border-thin) solid var(--color-muted);
-  border-radius: var(--radius-m);
+  color: var(--color-ink);
+  border-radius: var(--radius);
+
+  // Plum instead of the browser's default grey; typed text is black.
+  &::placeholder {
+    color: var(--color-muted);
+    opacity: 1;
+  }
 
   &:focus-visible {
     border-color: var(--color-accent-strong);

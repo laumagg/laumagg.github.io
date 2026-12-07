@@ -1,11 +1,11 @@
 {% comment %}
   social-links: the profiles from _data/social-media.yml as a plain list of
-  text links. Used in the footer and the contact section.
+  text links. Used on the contact page.
 
   Parameters:
-    modifier  (optional) BEM modifier for styling, e.g. "footer" → social-links--footer
+    modifier  (optional) BEM modifier for styling, e.g. "x" → social-links--x
 
-  Usage: {% include social-links.html modifier="footer" %}
+  Usage: {% include social-links.html %}
 {% endcomment %}
 <ul class="social-links{% if include.modifier %} social-links--{{ include.modifier }}{% endif %}">
   {%- for profile in site.data.social-media %}

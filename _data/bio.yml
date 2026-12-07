@@ -2,10 +2,10 @@
 # Text fields are per language: field.en / field.es.
 
 photo:
-  src: "[Laura to provide]"
+  src: /uploads/cuts/selfie.jpg
   alt:
-    en: "[Laura to provide]"
-    es: "[Laura to provide]"
+    en: Laura Amaro
+    es: Laura Amaro
 
 paragraphs:
   en:

@@ -9,3 +9,9 @@ vendor
 .env.local
 .env.*.local
 assets/js/leon46-config.js
+
+# Ignore Claude code
+WEBSITE_PLAN.md
+AUDIT.md
+CONTENT_TODO.md
+content-proposals/

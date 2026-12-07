@@ -17,7 +17,7 @@ export function initNavMenu() {
     setOpen(toggle.getAttribute("aria-expanded") !== "true");
   });
 
-  // Following a link (including /#contact on the same page) closes the panel.
+  // Following a link closes the panel.
   nav.addEventListener("click", (event) => {
     if (event.target.closest("a")) setOpen(false);
   });

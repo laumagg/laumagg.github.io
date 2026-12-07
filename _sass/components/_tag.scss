@@ -1,4 +1,6 @@
-// Tag lists (technologies, tools). Primary tags are filled with the accent tint.
+// Tag lists (technologies, tools). Highlighted tags are filled with
+// off-white and outlined in the primary colour; the others have no fill,
+// so both read on the off-white page and on secondary-colour sections.
 
 .tag-list {
   display: flex;
@@ -9,16 +11,22 @@
 .tag {
   padding: var(--space-3xs) var(--space-xs);
   border: var(--border-thin) solid var(--color-line);
-  border-radius: var(--radius-pill);
-  background: var(--color-bg);
+  border-radius: var(--radius);
+  background: transparent;
   color: var(--color-text);
   font-size: var(--step--1);
   line-height: var(--leading-snug);
 }
 
 .tag--primary {
-  background: var(--color-accent-soft);
-  border-color: var(--color-accent-soft);
+  background: var(--color-off-white);
+  border-color: var(--color-accent-strong);
   color: var(--color-ink);
   font-weight: var(--weight-medium);
+}
+
+// On a secondary-colour section the usual secondary outline would vanish,
+// so plain tags are outlined in off-white there.
+.section--surface .tag:not(.tag--primary) {
+  border-color: var(--color-off-white);
 }

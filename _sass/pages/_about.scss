@@ -18,6 +18,6 @@
 .about-intro__photo {
   width: 100%;
   aspect-ratio: var(--photo-ratio);
+  border-radius: var(--radius);
   object-fit: cover;
-  border-radius: var(--radius-l);
 }

@@ -6,7 +6,6 @@
   top: 0;
   z-index: var(--z-header);
   background: var(--color-header-bg);
-  border-bottom: var(--border-thin) solid var(--color-line);
   backdrop-filter: blur(var(--header-blur));
   transition: transform var(--duration-base) ease, opacity var(--duration-base) ease;
 
@@ -29,15 +28,11 @@
 
 // The old site's heading font, kept as a small personal signature.
 .site-header__logo {
-  color: var(--color-ink);
+  color: var(--color-accent);  // like every other display-font title
   font-family: var(--font-wordmark);
-  font-size: var(--step-1);
+  font-size: var(--step-0);
   text-decoration: none;
   white-space: nowrap;
-
-  &:hover {
-    color: var(--color-accent-strong);
-  }
 }
 
 // Hamburger button, mobile only.
@@ -50,7 +45,7 @@
   padding: 0;
   background: none;
   border: 0;
-  border-radius: var(--radius-m);
+  border-radius: var(--radius);
 
   @media (min-width: $bp-md) {
     display: none;
@@ -65,7 +60,7 @@
   display: block;
   width: var(--space-m);
   height: var(--border-thick);
-  background: var(--color-ink);
+  background: var(--color-nav);
   border-radius: var(--radius-pill);
   transition: transform var(--duration-base) var(--ease-out), background-color var(--duration-fast);
 }

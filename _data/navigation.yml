@@ -15,5 +15,4 @@ main:
   - key: about
     ref: about
   - key: contact
-    ref: home
-    anchor: contact
+    ref: contact

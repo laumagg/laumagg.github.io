@@ -10,8 +10,11 @@
   Usage: {% include gallery.html folder=page.gallery-media-path orientation=page.gallery-orientation %}
 {% endcomment %}
 {%- assign extensions = ".jpg,.jpeg,.png,.webp,.JPG,.JPEG,.PNG" | split: "," -%}
-{%- assign folder_path = include.folder | append: "/" -%}
+{%- assign folder = include.folder | strip -%}
+{%- assign folder_path = folder | append: "/" -%}
 {%- capture items -%}
+  {%- comment -%} No folder: no gallery (otherwise "/" would match every image on the site) {%- endcomment -%}
+  {%- if folder != "" -%}
   {%- for file in site.static_files -%}
     {%- if file.path contains folder_path and extensions contains file.extname -%}
       {%- assign file_name = file.path | split: "/" | last | replace: file.extname, "" %}
@@ -20,6 +23,7 @@
     </li>
     {%- endif -%}
   {%- endfor -%}
+  {%- endif -%}
 {%- endcapture -%}
 {%- if items != "" %}
 <section class="gallery{% if include.orientation %} gallery--{{ include.orientation }}{% endif %}" aria-labelledby="gallery-title">

@@ -4,8 +4,10 @@ import { initNavMenu } from "./nav-menu.js";
 import { initNavSubmenu } from "./nav-submenu.js";
 import { initHeaderAutohide } from "./header-autohide.js";
 import { initRevealOnScroll } from "./reveal-on-scroll.js";
+import { initExternalLinks } from "./external-links.js";
 
 initNavMenu();
 initNavSubmenu();
 initHeaderAutohide();
 initRevealOnScroll();
+initExternalLinks();

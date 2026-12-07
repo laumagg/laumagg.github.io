@@ -20,7 +20,7 @@ _data/
   i18n/en.yml          UI strings (labels, buttons), English
   i18n/es.yml          Same keys, Spanish
   navigation.yml       Main navigation and the Projects submenu
-  social-media.yml     LinkedIn and GitHub (footer and contact section)
+  social-media.yml     LinkedIn (contact page)
   bio.yml              About: bio paragraphs and photo
   experience.yml       About: experience timeline
   education.yml        About: education block
@@ -37,7 +37,7 @@ assets/
   js/main.js           The only script tag: imports one module per behaviour
   fonts/               Self-hosted fonts (see "Fonts")
   favicon/             Favicons
-pages/                 Project pages, the Work/Lab/Art index pages, About
+pages/                 Project pages, the Work/Lab/Art index pages, About, Contact
 uploads/               Images: headers/ (hero images), cuts/ (card thumbnails), one folder per project gallery
 main.markdown          Home page
 404.md                 Not-found page
@@ -47,8 +47,9 @@ main.markdown          Home page
 
 ```
 base                   <head>, header, footer, scripts: the only place they exist
-├── home               main.markdown: hero, selected work, how I work, contact
-├── index              pages/work|lab|art.markdown: card grid of one category
+├── home               main.markdown: tagline, subtitle, word menu (huge links to every page)
+├── index              pages/work|lab|art.markdown: title + intro left, huge project names right
+├── contact            pages/contact.markdown: invitation, LinkedIn, contact form
 ├── project            every project page (work, lab, art)
 └── about              pages/about.markdown: bio, experience, education, stack
 404.md uses base directly.
@@ -65,7 +66,7 @@ Each include starts with a comment block describing its parameters and usage.
 | `hreflang.html` | – | base (`<head>`) |
 | `lang-switch.html` | – | site-header |
 | `page-url.html` | `ref`, `lang` (optional); sets `page_url` | header, home, anywhere a page is linked by ref |
-| `social-links.html` | `modifier` (optional) | footer, contact-section |
+| `social-links.html` | `modifier` (optional) | contact |
 | `project-hero.html` | – | project. **PROTECTED** |
 | `detail-block.html` | – | project; includes `detail-block-<category>.html` |
 | `detail-block-work.html`, `-lab.html`, `-art.html` | – | detail-block: the rows of each category |
@@ -77,12 +78,7 @@ Each include starts with a comment block describing its parameters and usage.
 | `project-video.html` | – | project |
 | `project-publication.html` | – | project |
 | `gallery.html` | `folder`, `orientation` (optional) | project |
-| `project-pager.html` | – | project |
-| `project-card.html` | `project`, `size` (`large`/`small`) | project-grid |
-| `project-grid.html` | `projects`, `size` | home, index |
-| `pillars.html` | `items` | home |
-| `contact-section.html` | `intro` (optional) | home |
-| `contact-form.html` | – | contact-section |
+| `contact-form.html` | – | contact |
 | `timeline-item.html` | `title`, `org`, `location`, `start`, `end`, `lines`, `related` | about (experience and education) |
 | `stack-groups.html` | `groups` | about |
 
@@ -90,15 +86,23 @@ Each include starts with a comment block describing its parameters and usage.
 
 - **Tokens:** every colour, font, size, space, radius and timing is a CSS custom property in `_sass/base/_tokens.scss`. No other file may use a raw colour or a magic number (exception: the protected hero). Breakpoints are Sass variables (`$bp-sm`, `$bp-md`, `$bp-lg`) because custom properties can't be used in media queries.
 - **Light mode only.** A dark mode can be added later by overriding the colour tokens in one block.
-- **Naming:** BEM classes that match the include and partial: `project-card.html` ↔ `_project-card.scss` ↔ `.project-card__title`, `.project-card--large`.
-- **Change the accent colour:** edit `--color-accent`, `--color-accent-strong` and `--color-accent-soft` in `_tokens.scss`. The options are in `content-proposals/accent-colours.html`. Text colours must keep 4.5:1 contrast on `--color-bg`.
+- **Naming:** BEM classes that match the include and partial: `detail-block.html` ↔ `_detail-block.scss` ↔ `.detail-block__label`, `.detail-block__row--wide`.
+- **Colours:** set in four lines at the top of `_sass/base/_tokens.scss` (`--color-primary`, `--color-secondary`, `--color-off-white`, `--color-black`); every other colour token refers to them. Two colours only: a dark primary (`--color-accent`, `--color-accent-strong`: titles, links, rules, buttons, secondary text) and a light secondary (`--color-accent-soft`, `--color-surface`: tinted sections such as the contact block, hovers, main tags), plus off-white (background, button labels, form fields) and black (headings and body text). No greys. Black is never used as an accent or hover colour. Text colours must keep 4.5:1 contrast on their background.
+- **Page themes:** `_layouts/base.html` puts a theme class on `<body>` by layout: `theme--primary` (primary background; headings, menu and labels in the secondary colour, running text off-white; Home, Work, Lab, Art) or `theme--secondary` (secondary background; About, project pages, Contact, 404). The theme blocks at the end of `_tokens.scss` only swap colour roles, and the header and footer use `--color-bg`, so they always match the page. Hovered rows use `--color-hover-bg` / `--color-hover-text`. Form fields and highlighted tags are always off-white.
+- **Buttons:** one style for every button (`.button`): filled with the primary; on hover the background behind shows through, with a primary outline and text.
+- **Shape language:** taken from Bruno Ace, whose letters are rounded rectangles. Every corner uses `--radius` (7px): buttons, tags, form fields, images, cards, videos, panels, the submenu. No pill shapes. Exception: the full-width project hero image stays square (protected, and it touches the screen edges).
+- **Tags:** highlighted tags are off-white with a primary outline; the others have no fill (secondary outline, off-white on secondary sections).
+- **Asides** like the image credits and the 404 joke (`// …`) are small italic body text in the primary colour. No monospace font.
+- **Look:** a "technical drawing" style, from La Playa and Lauren Waller references Laura liked:
+  - No divider lines anywhere (Laura): header, footer, sections, the detail block, the timeline and the lists are separated by space and background colour only.
+  - Big Bruno Ace titles (`h1` uses `--step-6`, `h2` `--step-4`) against small uppercase labels (`--tracking-caps`). `--step-6` has a 2.25rem floor so the longest words (~6.9em wide) fit a 320px phone.
+  - `.section--surface`: secondary-colour section, used for the contact page and the About tech stack.
 
 ### Fonts
 
-Self-hosted in `assets/fonts/` (Latin subset, enough for English and Spanish), so no request goes to Google. All three are under the SIL Open Font License.
-- **Fraunces:** headings (`--font-display`)
-- **Instrument Sans:** body text (`--font-body`)
-- **Bruno Ace:** the old site's heading font, now only for the "Laura Amaro" wordmark (`--font-wordmark`)
+Self-hosted in `assets/fonts/` (Latin subset, enough for English and Spanish), so no request goes to Google. Both are under the SIL Open Font License. Same pairing as the old site.
+- **Bruno Ace:** h1 and h2 in the main accent colour, and the "Laura Amaro" wordmark (also in the accent colour) (`--font-display`, `--font-wordmark`)
+- **Hind Vadodara:** body text in light (300), plus h3/h4 and small titles in medium (`--font-body`). One file per weight: 300, 400, 500, 600
 
 ## Scripts
 
@@ -109,7 +113,8 @@ Vanilla ES modules, no framework. `assets/js/main.js` imports and starts each on
 | `nav-menu.js` | Mobile hamburger menu: open/close, Escape, closes after following a link |
 | `nav-submenu.js` | Projects submenu: click/tap/keyboard, Escape, closes on click outside or focus leaving. Hover on desktop is CSS only |
 | `header-autohide.js` | **PROTECTED behaviour**: hides the header on project pages while the title block is out of view |
-| `reveal-on-scroll.js` | Fade-in of `.animate-on-view` elements; off with reduced motion |
+| `reveal-on-scroll.js` | Blur-in (fade, rise, sharpen) of `.animate-on-view` elements: project cards, section titles, blocks; off with reduced motion |
+| `external-links.js` | Links to other websites open in a new tab (`target="_blank"`, `rel="noopener noreferrer"`) with a hidden "(opens in a new tab)" for screen readers, from `links.new_tab` in the i18n files |
 
 ## Content model
 
@@ -123,11 +128,11 @@ Every project page in `pages/` has these fields. `pages/template.markdown` (unpu
 | `lang` | `en` or `es` |
 | `ref` | id shared by the EN and ES version of the same page, e.g. `ikrd` |
 | `category` | `work`, `lab` or `art`: decides the index page and detail-block variant |
-| `order` | position on the index page and in previous/next links; lower comes first. Steps of 10 leave room for new pages |
-| `flagship` | `true` for the 4 projects on the home page; leave it out otherwise |
-| `card.image` | thumbnail for cards on index pages and home |
+| `order` | position on the index page; lower comes first. Steps of 10 leave room for new pages |
+| `flagship` | `true` to list the project first on its Work/Lab/Art page; leave it out otherwise |
+| `card.image` | not shown anywhere at the moment (it was the card image); kept so lists can show images again later |
 | `card.orientation` | optional, `vertical` for portrait thumbnails |
-| `card.outcome`, `card.role-tag` | flagships only: one-line outcome and role label on the home cards |
+| `card.role-tag` | optional role label shown next to the year in the project lists |
 | `title`, `subtitle`, `intro` | page heading; `intro` is also the card's one-line description |
 | `header-image` | image of the protected hero (see below) |
 | `year`, `event`, `location`, `platform`, `tech`, `team` | existing details |
@@ -147,7 +152,8 @@ Every project page in `pages/` has these fields. `pages/template.markdown` (unpu
 `detail.*` values are only filled in once Laura has approved them (see `content-proposals/`). Empty keys are not shown.
 
 Other pages have `lang` and `ref` too:
-- **Home** (`main.markdown`): its texts are in the front matter: `hero` (tagline, positioning, photo, photo_alt), `pillars` (title, text) and `contact_intro`.
+- **Home** (`main.markdown`): `hero.tagline` (the title) and `hero.positioning` (the subtitle). The word menu follows `_data/navigation.yml`.
+- **Contact** (`pages/contact.markdown`): `intro` = the short invitation next to the form.
 - **Index pages** (`pages/work.markdown` etc.): `title` and `project_category` (which projects to list). Optional Markdown body = intro text.
 - **About** (`pages/about.markdown`): only `title`; everything else comes from `_data/`.
 
@@ -181,7 +187,7 @@ location:
 ### Add a project page
 
 1. Copy `pages/template.markdown` to `pages/<slug>.markdown` and remove `published: false`.
-2. Set `permalink: /projects/<slug>/`, `ref: <slug>`, `category`, `order` and the card image. Add `flagship: true` only if it belongs on the home page.
+2. Set `permalink: /projects/<slug>/`, `ref: <slug>`, `category`, `order` and the card image. Add `flagship: true` only if it should be listed first on its Work/Lab/Art page.
 3. Put the header image in `uploads/headers/`, the thumbnail in `uploads/cuts/`, and gallery images in `uploads/<slug>/`.
 4. Write the page text below the front matter.
 5. *(Phase 4)* Add the Spanish version under `/es/projects/<slug>/` with the same `ref`.

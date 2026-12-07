@@ -1,21 +1,7 @@
 // Self-hosted web fonts (Latin subset, covers English and Spanish). Served
 // from our own domain, so visitors' browsers never contact Google.
-
-@font-face {
-  font-family: "Fraunces";
-  font-style: normal;
-  font-weight: 400 600;
-  font-display: swap;
-  src: url("../fonts/fraunces-latin.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "Instrument Sans";
-  font-style: normal;
-  font-weight: 400 600;
-  font-display: swap;
-  src: url("../fonts/instrument-sans-latin.woff2") format("woff2");
-}
+// The same pairing as the old site: Bruno Ace for headings, Hind Vadodara
+// for text.
 
 @font-face {
   font-family: "Bruno Ace";
@@ -23,4 +9,37 @@
   font-weight: 400;
   font-display: swap;
   src: url("../fonts/bruno-ace-latin.woff2") format("woff2");
+}
+
+// Hind Vadodara has no variable version, so one file per weight.
+@font-face {
+  font-family: "Hind Vadodara";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("../fonts/hind-vadodara-300-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Hind Vadodara";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/hind-vadodara-400-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Hind Vadodara";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/hind-vadodara-500-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Hind Vadodara";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/hind-vadodara-600-latin.woff2") format("woff2");
 }

@@ -11,8 +11,8 @@
   {% seo %}
   {%- include hreflang.html %}
 
-  <link rel="preload" href="{{ '/assets/fonts/instrument-sans-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="{{ '/assets/fonts/fraunces-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/hind-vadodara-300-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/bruno-ace-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
   <link rel="icon" type="image/png" href="/assets/favicon/favicon-96x96.png" sizes="96x96">
@@ -24,7 +24,12 @@
 
   <script type="module" src="{{ '/assets/js/main.js' | relative_url }}"></script>
 </head>
-<body id="top" class="page page--{{ page.layout }}">
+{%- comment -%} Page background: primary for the few-words pages, secondary for every other page. {%- endcomment -%}
+{%- case page.layout -%}
+  {%- when "home", "index" -%}{%- assign theme = "primary" -%}
+  {%- else -%}{%- assign theme = "secondary" -%}
+{%- endcase %}
+<body id="top" class="page page--{{ page.layout }} theme--{{ theme }}" data-new-tab-label="{{ t.links.new_tab }}">
   <a class="skip-link" href="#main">{{ t.nav.skip }}</a>
   {% include site-header.html %}
 

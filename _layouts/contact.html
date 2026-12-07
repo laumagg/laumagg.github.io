@@ -1,0 +1,21 @@
+---
+layout: base
+---
+{% comment %}
+  contact: the contact page. A secondary-colour block with the heading, a
+  short invitation (the page's `intro` front matter), the profile links and
+  the form. Heading and form labels come from i18n (contact.*).
+{% endcomment %}
+{%- assign t = site.data.i18n[page.lang].contact -%}
+<section class="contact section section--surface" aria-labelledby="contact-title">
+  <div class="contact__inner container">
+    <div class="contact__intro">
+      <h1 class="contact__title" id="contact-title">{{ t.heading }}</h1>
+      {%- if page.intro %}
+      <p class="contact__text">{{ page.intro }}</p>
+      {%- endif %}
+      {% include social-links.html %}
+    </div>
+    {% include contact-form.html %}
+  </div>
+</section>

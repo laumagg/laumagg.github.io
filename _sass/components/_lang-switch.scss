@@ -5,7 +5,6 @@
   gap: var(--space-2xs);
   margin-top: var(--space-s);
   padding-top: var(--space-s);
-  border-top: var(--border-thin) solid var(--color-line);
   font-size: var(--step--1);
   font-weight: var(--weight-semibold);
   letter-spacing: var(--tracking-caps);
@@ -13,13 +12,11 @@
   @media (min-width: $bp-md) {
     margin: 0;
     padding: 0 0 0 var(--space-m);
-    border-top: 0;
-    border-left: var(--border-thin) solid var(--color-line);
   }
 }
 
 .lang-switch__current {
-  color: var(--color-ink);
+  color: var(--color-nav);
 }
 
 .lang-switch__link {

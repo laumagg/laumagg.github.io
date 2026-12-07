@@ -20,10 +20,7 @@ nav:
   menu_close: Close menu
 
 home:
-  see_work: See work
-  get_in_touch: Get in touch
-  selected_work: Selected work
-  how_i_work: How I work
+  menu: Pages
 
 project:
   technologies: Technologies
@@ -43,8 +40,6 @@ project:
   publication_intro: "Check out our publication for more technical details:"
   read_publication: Read the publication
   gallery: Gallery
-  previous: Previous project
-  next: Next project
 
 about:
   experience: Experience
@@ -63,6 +58,9 @@ contact:
 
 footer:
   back_to_top: Back to top
+
+links:
+  new_tab: opens in a new tab
 
 not_found:
   title: Page not found

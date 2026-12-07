@@ -17,6 +17,6 @@
 
 .not-found__joke {
   color: var(--color-muted);
-  font-family: var(--font-mono);
   font-size: var(--step--1);
+  font-style: italic;  // same style as the "// Images by…" credits
 }
