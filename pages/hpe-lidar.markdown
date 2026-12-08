@@ -8,14 +8,15 @@ ref: hpe-lidar
 category: lab
 order: 10
 card:
+  title: LiDAR Pose Tracking
   image: /uploads/cuts/master_thesis.png
   role-tag: Master's thesis
 # Detail block: values approved by Laura (content-proposals/hpe-lidar.md, 2026-12-08)
 detail:
   my-role: Concept, research and development
-  result: DAPT selected for deployment in the TiME Lab
+  result: Pipeline deployment in the TiME Lab
 
-title: Master Thesis
+title: Master's Thesis
 intro: Low-Latency Multi-User Pose Tracking in Audience-Driven 180° Projection under Dynamic Lighting
 header-image: /uploads/headers/hpe.png
 year: 2026
