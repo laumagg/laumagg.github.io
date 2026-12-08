@@ -9,16 +9,17 @@ category: art
 order: 40
 card:
   image: /uploads/cuts/2-drum-te-cut.png
-# Detail block: empty until Laura approves the values (content-proposals/)
+  role-tag: Developer
+# Detail block: values approved by Laura (content-proposals/transient-exposure.md, 2026-12-08)
 detail:
-  my-role:
+  my-role: Developer
 
 title: Transient Exposure
 intro: An artistic mixed-reality installation combining physical artifacts, digital augmentation, and spatial sound to explore archival dance material.
 header-image: /uploads/headers/transient.png
 year: 2021
 event: Extended Reality – Code and Materiality in Art and Culture
-location: Berlin, Germany / Colombo, Sri Lanka
+location: Berlin, Germany
 platform: HoloLens 2
 
 tech:
@@ -46,6 +47,8 @@ gallery-media-path: /uploads/transient
 Transient Exposure was an artistic mixed-reality installation that combined physical artifacts, partially interactive digital augmentations, and three-dimensional sound to present archival material from the Chitrasena Dance Company in Colombo, Sri Lanka. The project explored how mixed reality can offer new modes of access to cultural archives and embodied histories.
 
 By layering digital content onto physical exhibition elements, the installation created an immersive environment in which visitors could experience the history and cultural significance of the dance company in a spatial and performative way. The combination of visual augmentation and spatial audio played a central role in conveying the embodied nature of dance beyond traditional documentation formats.
+
+This was my first XR project: I developed functionality such as the interactive sounds, visual effects and animations.
 
 The installation was presented as part of the exhibition *Extended Reality – Code and Materiality in Art and Culture* by the INKA research group at the University of Applied Sciences Berlin.
 

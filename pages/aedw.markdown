@@ -9,19 +9,22 @@ category: art
 order: 20
 card:
   image: /uploads/headers/aedw2.png
-# Detail block: empty until Laura approves the values (content-proposals/)
+  role-tag: Developer
+# Detail block: values approved by Laura (content-proposals/aedw.md, 2026-12-08)
 detail:
-  my-role:
+  my-role: Developer
 
 title: Am Ende <br>der Welt
-intro: An artistic, co-located multiplayer mixed-reality experience blending live performance
+intro: An artistic, co-located multiplayer mixed-reality mini opera that blends the real and the virtual world.
+event: XR Art & Networking Event 2023
 header-image: /uploads/headers/aedw2.png
 year: 2023
 location: Berlin, Germany
-platform: Meta Quest 2, Pro 
+platform: Meta Quest 2, Meta Quest Pro
 tech:
-  - Unity Game Engine
-  - C#, FSM
+  - Unity
+  - C#
+  - FSM
   - Oculus Integration
   - Netcode
 
@@ -36,6 +39,13 @@ team:
     - name: Christoph Clausen
 
 gallery-media-path: /uploads/aedw
+# Alt text per gallery image (file name without extension), approved by Laura
+gallery-alt:
+  "2806": A group of people wearing white VR headsets reach out their hands in a room with green walls and tape lines on the floor.
+  pt: "View through the headset: a grey passthrough corridor with pink virtual walls and glowing green cracks."
+  stageWalls: Four players with VR headsets in a tall hall, inside an enclosure of large printed flower images.
+  team2: Players wearing VR headsets stand spread across a room with green walls.
+  topview: "Top-down view of the virtual scene: two pairs of hands, red and blue, reach over a green table of plants."
 
 publication:
   title: "Am Ende Der Welt - Shifting MR Boundaries With a Co-Located Multiplayer with Meta Quest 2"
@@ -47,4 +57,6 @@ publication:
 
 "The year is 2032, and interpersonal energy has become so bad worldwide that the entire system of existential energy threatens to reach an irretrievable tipping point.... Like islands, chaotic holes in space are opening up in ever different places and expanding until they occupy all of space."
 
-Am Ende der Welt (At the end of the world) is a Mixed Reality (MR) art application that explores the boundaries of blending the virtual and real worlds in a co-located multiplayer setup. The Mini Opera utilizes cutting-edge VR technology to push the boundaries of possibility. With the monochromatic passthrough mode of the Meta Quest 2, it creates digital hybrid spaces where the lines between real and virtual become blurred, delivering an experience that goes beyond traditional notions of reality.
+Am Ende der Welt (At the end of the world) is a Mixed Reality (MR) art application that explores the boundaries of blending the virtual and real worlds in a co-located multiplayer setup. The mini opera uses the monochrome passthrough mode of the Meta Quest 2 to create digital hybrid spaces where the lines between real and virtual become blurred, delivering an experience that goes beyond traditional notions of reality.
+
+I developed the opera's flow with finite state machines, among other functionalities.

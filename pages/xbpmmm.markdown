@@ -9,9 +9,10 @@ category: art
 order: 30
 card:
   image: /uploads/cuts/xbpmmm-thumb.jpg
-# Detail block: empty until Laura approves the values (content-proposals/)
+  role-tag: Developer
+# Detail block: values approved by Laura (content-proposals/xbpmmm.md, 2026-12-08)
 detail:
-  my-role:
+  my-role: Developer
 
 title: XBPMMM
 subtitle: A Travelogue of Morphing Bodies
@@ -19,7 +20,7 @@ intro: An artistic and transgressive multiplayer virtual reality experience expl
 header-image: /uploads/headers/xbpmmm.jpg
 year: 2023
 event: HAU – Hebbel am Ufer / Athens Digital Arts Festival (ADAF) 2023
-location: Berlin, Germany 
+location: Berlin, Germany / Athens, Greece
 platform: Meta Quest 2
 
 tech:
@@ -58,5 +59,7 @@ XBPMMM is an immersive multiplayer virtual reality experience that merges player
 Through a combination of performative art, interactive mechanics, and sensor-based input, the project invites reflection on corporeality, agency, and embodiment. XBPMMM adopts a queer feminist perspective to challenge dominant power structures and propose alternative ways of perceiving, processing, and relating to bodies within digital and physical spaces.
 
 By incorporating breath sensors and actuators, the experience establishes a feedback loop between players’ physical sensations and the virtual environment. This connection enables deeper narrative immersion and supports the exploration of socially relevant themes through embodied interaction.
+
+I developed the game workflow with state machines, among other functionalities.
 
 The work was presented on a large stage at HAU – Hebbel am Ufer in Berlin from January 19 to 22, 2023, and was also exhibited at the Athens Digital Arts Festival (ADAF) 2023 in Greece.
