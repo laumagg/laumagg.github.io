@@ -42,6 +42,7 @@ gallery-media-path: /uploads/aedw
 # Alt text per gallery image (file name without extension), approved by Laura
 gallery-alt:
   "2806": A group of people wearing white VR headsets reach out their hands in a room with green walls and tape lines on the floor.
+  aedw: A performer reaches out with both arms towards a visitor wearing a VR headset, in front of a printed flower wall.
   pt: "View through the headset: a grey passthrough corridor with pink virtual walls and glowing green cracks."
   stageWalls: Four players with VR headsets in a tall hall, inside an enclosure of large printed flower images.
   team2: Players wearing VR headsets stand spread across a room with green walls.

@@ -48,6 +48,10 @@ team:
       role: Desktop version development
 
 gallery-media-path: /uploads/xbpmmm
+# Alt text per gallery image (file name without extension), approved by Laura
+gallery-alt:
+  XBPMMM-Map: "The XBPMMM map: a flowchart of the levels, from the lobby and prologue through The Vitruvian, Jaws 1 and 2, two minigames and The Monstrous Spa to the epilogue."
+  vitruvian: "In-game view: a statue of the Vitruvian Man on a pedestal in a green-lit circular hall."
 
 video:
   vimeo_id: 799404250

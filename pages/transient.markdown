@@ -42,6 +42,10 @@ team:
       role: Project management and development
 
 gallery-media-path: /uploads/transient
+# Alt text per gallery image (file name without extension), approved by Laura
+gallery-alt:
+  1-collage-te: "Collage: archive photographs of dancers Vajira and Upeka Chitrasena next to a visitor wearing a HoloLens 2."
+  3-archive-te: "View through the HoloLens: archive photographs of Chitrasena dancers float above an open case, with a scanned tree trunk in the room behind."
 ---
 
 Transient Exposure was an artistic mixed-reality installation that combined physical artifacts, partially interactive digital augmentations, and three-dimensional sound to present archival material from the Chitrasena Dance Company in Colombo, Sri Lanka. The project explored how mixed reality can offer new modes of access to cultural archives and embodied histories.
