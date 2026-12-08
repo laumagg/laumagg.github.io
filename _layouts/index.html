@@ -6,7 +6,8 @@ layout: base
   optional intro (the page's Markdown body) on the left;
   on the right, the project names in huge type. The page's `project_category`
   front matter decides which projects are listed: flagships first, then
-  the rest, each group in `order`.
+  the rest, each group in `order`. A project's optional `card.title`
+  replaces its page title in the list.
 {% endcomment %}
 {%- assign projects = site.pages | where: "layout", "project" | where: "category", page.project_category | where: "lang", page.lang | sort: "order" -%}
 {%- assign flagships = projects | where: "flagship", true -%}
@@ -25,7 +26,7 @@ layout: base
     {%- for p in listed %}
     <li class="project-list__item">
       <a class="project-list__link" href="{{ p.url | relative_url }}">
-        <span class="project-list__name animate-on-view">{{ p.title | strip_html }}</span>
+        <span class="project-list__name animate-on-view">{{ p.card.title | default: p.title | strip_html }}</span>
         <span class="project-list__meta">{{ p.year }}{% if p.card.role-tag %} · {{ p.card.role-tag }}{% endif %}</span>
       </a>
     </li>

@@ -132,6 +132,7 @@ Every project page in `pages/` has these fields. `pages/template.markdown` (unpu
 | `flagship` | `true` to list the project first on its Work/Lab/Art page; leave it out otherwise |
 | `card.image` | not shown anywhere at the moment (it was the card image); kept so lists can show images again later |
 | `card.orientation` | optional, `vertical` for portrait thumbnails |
+| `card.title` | optional shorter or different name for the project lists; defaults to `title` |
 | `card.role-tag` | optional role label shown next to the year in the project lists |
 | `title`, `subtitle`, `intro` | page heading; `intro` is also the card's one-line description |
 | `header-image` | image of the protected hero (see below) |
