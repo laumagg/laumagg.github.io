@@ -11,7 +11,7 @@ flagship: true
 card:
   image: /uploads/cuts/timelab-thumb.jpg
   outcome:
-  role-tag: Tracking pipeline
+  role-tag: Developer
 # Detail block: values approved by Laura (content-proposals/time-lab-interactive.md, 2026-12-08)
 detail:
   my-role: Built the real-time multi-user tracking pipeline
