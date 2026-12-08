@@ -1,17 +1,13 @@
-# Main navigation. Labels come from _data/i18n/<lang>.yml (nav.<key>);
-# links point to the page with this `ref` in the current language.
-
-# Items in the "Projects" submenu. "Projects" itself is not a link.
-projects:
+# Main navigation, in menu order. Also the order of the home word menu.
+# Labels come from _data/i18n/<lang>.yml (nav.<key>); links point to the
+# page with this `ref` in the current language.
+main:
   - key: work
     ref: work
-  - key: lab
-    ref: lab
   - key: art
     ref: art
-
-# Items after the Projects submenu.
-main:
+  - key: lab
+    ref: lab
   - key: about
     ref: about
   - key: contact

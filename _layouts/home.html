@@ -8,7 +8,7 @@ layout: base
   many projects they hold.
 {% endcomment %}
 {%- assign t = site.data.i18n[page.lang] -%}
-{%- assign nav_items = site.data.navigation.projects | concat: site.data.navigation.main -%}
+{%- assign nav_items = site.data.navigation.main -%}
 
 <section class="home container">
   <h1 class="home__tagline">{{ page.hero.tagline }}</h1>

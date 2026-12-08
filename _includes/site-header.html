@@ -1,7 +1,6 @@
 {% comment %}
-  site-header: logo, main navigation (with the Projects submenu) and the
-  language switcher. Behaviour lives in assets/js/nav-menu.js,
-  nav-submenu.js and header-autohide.js.
+  site-header: logo, main navigation and the language switcher. Behaviour
+  lives in assets/js/nav-menu.js and header-autohide.js.
 
   Parameters: none (reads _data/navigation.yml and the page's lang).
   Usage: {% include site-header.html %}  (only in _layouts/base.html)
@@ -9,10 +8,6 @@
 {%- assign t = site.data.i18n[page.lang] -%}
 {%- include page-url.html ref="home" -%}
 {%- assign home_url = page_url -%}
-{%- assign in_projects = false -%}
-{%- for item in site.data.navigation.projects -%}
-  {%- if page.ref == item.ref or page.category == item.ref -%}{%- assign in_projects = true -%}{%- endif -%}
-{%- endfor -%}
 
 <header class="site-header" id="site-header">
   <div class="site-header__inner container">
@@ -27,22 +22,10 @@
 
     <nav class="site-nav" id="site-nav" aria-label="{{ t.nav.label }}">
       <ul class="site-nav__list">
-        <li class="site-nav__item site-nav__item--submenu">
-          <button class="site-nav__link site-nav__toggle{% if in_projects %} is-current{% endif %}" type="button"
-                  aria-expanded="false" aria-controls="site-nav-projects">
-            {{ t.nav.projects }}<span class="site-nav__chevron" aria-hidden="true"></span>
-          </button>
-          <ul class="site-nav__submenu" id="site-nav-projects">
-            {%- for item in site.data.navigation.projects %}
-            {%- include page-url.html ref=item.ref %}
-            <li><a class="site-nav__sublink" href="{{ page_url | relative_url }}"{% if page.ref == item.ref %} aria-current="page"{% endif %}>{{ t.nav[item.key] }}</a></li>
-            {%- endfor %}
-          </ul>
-        </li>
         {%- for item in site.data.navigation.main %}
         {%- include page-url.html ref=item.ref %}
         <li class="site-nav__item">
-          <a class="site-nav__link" href="{{ page_url | relative_url }}{% if item.anchor %}#{{ item.anchor }}{% endif %}"{% if page.ref == item.ref and item.anchor == nil %} aria-current="page"{% endif %}>{{ t.nav[item.key] }}</a>
+          <a class="site-nav__link" href="{{ page_url | relative_url }}{% if item.anchor %}#{{ item.anchor }}{% endif %}"{% if item.anchor == nil %}{% if page.ref == item.ref %} aria-current="page"{% elsif page.category == item.ref %} aria-current="true"{% endif %}{% endif %}>{{ t.nav[item.key] }}</a>
         </li>
         {%- endfor %}
       </ul>

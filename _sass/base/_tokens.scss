@@ -97,8 +97,6 @@ $bp-lg: 64rem;   // ~1024px: wide layouts (two-column hero, About grid)
   // overflowing narrow screens.
   --grid-min-detail: min(100%, 12rem);
   --grid-min-stack: min(100%, 20rem);
-  --submenu-min-width: 11rem;
-  --chevron-size: 0.45em;
   --header-blur: 8px;
 
   // Shape -----------------------------------------------------------------
@@ -125,7 +123,7 @@ $bp-lg: 64rem;   // ~1024px: wide layouts (two-column hero, About grid)
 
   // Layers ----------------------------------------------------------------
   --z-header: 1000;
-  --z-submenu: 1010;
+  --z-skip-link: 1010;
 }
 
 // Page themes -----------------------------------------------------------

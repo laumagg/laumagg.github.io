@@ -19,7 +19,7 @@ _config.yml            Site settings, languages, exclude list
 _data/
   i18n/en.yml          UI strings (labels, buttons), English
   i18n/es.yml          Same keys, Spanish
-  navigation.yml       Main navigation and the Projects submenu
+  navigation.yml       Main navigation (Work, Art, Lab, About, Contact)
   social-media.yml     LinkedIn (contact page)
   bio.yml              About: bio paragraphs and photo
   experience.yml       About: work branch of the history graph
@@ -91,7 +91,7 @@ Each include starts with a comment block describing its parameters and usage.
 - **Page themes:** `_layouts/base.html` puts a theme class on `<body>` by layout: `theme--primary` (primary background; headings, menu and labels in the secondary colour, running text off-white; Home, Work, Lab, Art) or `theme--secondary` (secondary background; About, project pages, Contact, 404). The theme blocks at the end of `_tokens.scss` only swap colour roles, and the header and footer use `--color-bg`, so they always match the page. Hovered rows use `--color-hover-bg` / `--color-hover-text`. Form fields and highlighted tags are always off-white.
 - **Motion** (`_sass/base/_motion.scss`, all off with reduced motion): pages change with a bottom-to-top wipe (cross-document View Transitions, `--duration-page`; browsers without support just change page). The opt-in `@view-transition` rule must stay inline in the `<head>` of `_layouts/base.html`: when it is only in the stylesheet, Chrome often skips the transition; menu rows on Home/Work/Lab/Art fill with the hover colour from bottom to top (`fill-from-bottom` mixin); elements blur in as they scroll into view.
 - **Buttons:** one style for every button (`.button`): filled with the primary; on hover the background behind shows through, with a primary outline and text.
-- **Shape language:** taken from Bruno Ace, whose letters are rounded rectangles. Every corner uses `--radius` (7px): buttons, tags, form fields, images, cards, videos, panels, the submenu. No pill shapes. Exception: the full-width project hero image stays square (protected, and it touches the screen edges).
+- **Shape language:** taken from Bruno Ace, whose letters are rounded rectangles. Every corner uses `--radius` (7px): buttons, tags, form fields, images, cards, videos, panels. No pill shapes. Exception: the full-width project hero image stays square (protected, and it touches the screen edges).
 - **Tags:** highlighted tags are off-white with a primary outline; the others have no fill (secondary outline, off-white on secondary sections).
 - **Asides** like the image credits and the 404 joke (`// …`) are small italic body text in the primary colour. No monospace font.
 - **Look:** a "technical drawing" style, from La Playa and Lauren Waller references Laura liked:
@@ -112,7 +112,6 @@ Vanilla ES modules, no framework. `assets/js/main.js` imports and starts each on
 | Module | Does |
 |---|---|
 | `nav-menu.js` | Mobile hamburger menu: open/close, Escape, closes after following a link |
-| `nav-submenu.js` | Projects submenu: click/tap/keyboard, Escape, closes on click outside or focus leaving. Hover on desktop is CSS only |
 | `header-autohide.js` | **PROTECTED behaviour**: hides the header on project pages while the title block is out of view |
 | `reveal-on-scroll.js` | Blur-in (fade, rise, sharpen) of `.animate-on-view` elements: section titles, project names, blocks; off with reduced motion |
 | `external-links.js` | Links to other websites open in a new tab (`target="_blank"`, `rel="noopener noreferrer"`) with a hidden "(opens in a new tab)" for screen readers, from `links.new_tab` in the i18n files |
