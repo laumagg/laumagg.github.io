@@ -2,7 +2,7 @@
 # Text fields are per language: field.en / field.es.
 
 photo:
-  src: /uploads/cuts/selfie.jpg
+  src: /uploads/cuts/selfie_nobkg.png
   alt:
     en: Laura Amaro
     es: Laura Amaro
