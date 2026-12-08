@@ -73,5 +73,3 @@ exclude:
   - WEBSITE_PLAN.md
   - CONTENT_TODO.md
   - content-proposals/
-  # The CV is no longer published: its content now lives on /about/
-  - uploads/PublicCV2026.pdf
