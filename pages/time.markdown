@@ -42,7 +42,7 @@ team:
     - name: Laura Amaro
       url: https://lauraamaro.eu
       role: Research and development
-    - name: HHI team
+    - name: Fraunhofer HHI team
 
 gallery-media-path: /uploads/timelab
 # Alt text per gallery image (file name without extension), approved by Laura

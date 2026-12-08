@@ -12,7 +12,7 @@ card:
   role-tag: Lead developer
 # Detail block: values approved by Laura (content-proposals/cpr.md, 2026-12-08)
 detail:
-  my-role: Lead developer and technical advisor
+  my-role: Lead developer and technical advisor (freelance)
 
 title: Choreographic
   Plant Room

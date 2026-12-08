@@ -12,7 +12,7 @@ card:
   role-tag: Developer
 # Detail block: values approved by Laura (content-proposals/transient-exposure.md, 2026-12-08)
 detail:
-  my-role: Developer
+  my-role: Developer (XR_Unites)
 
 title: Transient Exposure
 intro: An artistic mixed-reality installation combining physical artifacts, digital augmentation, and spatial sound to explore archival dance material.

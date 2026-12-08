@@ -12,7 +12,7 @@ card:
   role-tag: Developer
 # Detail block: values approved by Laura (content-proposals/aedw.md, 2026-12-08)
 detail:
-  my-role: Developer
+  my-role: Developer (XR_Unites)
 
 title: Am Ende <br>der Welt
 intro: An artistic, co-located multiplayer mixed-reality mini opera that blends the real and the virtual world.

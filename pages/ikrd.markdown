@@ -37,7 +37,7 @@ team:
     - name: Laura Amaro
       url: https://lauraamaro.eu
       role: Technical project management
-    - name: HHI team
+    - name: Fraunhofer HHI team
       
 ---
 

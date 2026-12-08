@@ -12,7 +12,7 @@ card:
   role-tag: Developer
 # Detail block: values approved by Laura (content-proposals/xbpmmm.md, 2026-12-08)
 detail:
-  my-role: Developer
+  my-role: Developer (XR_Unites)
 
 title: XBPMMM
 subtitle: A Travelogue of Morphing Bodies
