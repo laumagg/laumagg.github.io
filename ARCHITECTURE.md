@@ -139,6 +139,7 @@ Every project page in `pages/` has these fields. `pages/template.markdown` (unpu
 | `detail.*` | extra detail-block values, see below |
 | `gallery-media-path` | folder whose images make the gallery |
 | `gallery-orientation` | optional, `vertical` for portrait gallery images |
+| `gallery-alt` | optional alt text per gallery image: file name without extension → text (quote names that look like numbers). Images without an entry use the file name |
 | `video`, `publication` | optional |
 
 **Detail block.** Shown at the top of each project page. Which `detail.*` keys exist depends on the category:

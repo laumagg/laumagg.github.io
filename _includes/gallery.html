@@ -1,7 +1,8 @@
 {% comment %}
   gallery: every image in a folder under uploads/, in file-name order.
-  Alt text is the file name for now; real alt texts go through Laura's
-  content approval (CONTENT_TODO.md).
+  Alt text comes from the page's `gallery-alt` front matter (file name
+  without extension → text); images without an entry fall back to the
+  file name. Alt texts go through Laura's content approval.
 
   Parameters:
     folder       (required) e.g. page.gallery-media-path ("/uploads/cpr")
@@ -18,8 +19,9 @@
   {%- for file in site.static_files -%}
     {%- if file.path contains folder_path and extensions contains file.extname -%}
       {%- assign file_name = file.path | split: "/" | last | replace: file.extname, "" %}
+      {%- assign alt = page.gallery-alt[file_name] | default: file_name %}
     <li class="gallery__item">
-      <img class="gallery__image" src="{{ file.path | relative_url }}" alt="{{ file_name }}" loading="lazy" decoding="async">
+      <img class="gallery__image" src="{{ file.path | relative_url }}" alt="{{ alt | escape }}" loading="lazy" decoding="async">
     </li>
     {%- endif -%}
   {%- endfor -%}
