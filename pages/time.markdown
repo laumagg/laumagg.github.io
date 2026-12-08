@@ -60,6 +60,6 @@ I designed and built the tracking pipeline, from the camera and LiDAR capture to
 
 The resulting pipeline supports the creation of applications in which users can navigate, explore, and interact with temporal visual data in a spatially coherent manner. The framework is designed for use in large-scale immersive setups such as the TiME Lab, where multiple participants can simultaneously engage with shared digital content.
 
-I also helped organize TiME Hack, a 30-participant hackathon in the TiME Lab, where participants used my pipeline to track users and create reactive graphics.
+I also helped organize [TiME Hack](https://timehack26.hacktribe.co/), a 30-participant hackathon in the TiME Lab, where participants used my pipeline to track users and create reactive graphics.
 
 Read more about the [TiME Lab](https://www.hhi.fraunhofer.de/das-fraunhofer-hhi/kooperationen/time-lab.html).   
