@@ -43,8 +43,10 @@ team:
 
 The IKRD project, led by the Akkon Hochschule für Humanwissenschaften in collaboration with the Johanniter-Unfall-Hilfe and Fraunhofer Heinrich Hertz Institute, addresses the growing challenges paramedic teams face in intercultural emergency situations. Increasing diversity, language barriers, and high-stress conditions can impact communication and decision-making in critical care contexts.
 
-To tackle this, we developed immersive, data-driven training environments that simulate realistic emergency scenarios. These simulations combine 360° video, interactive avatars, dynamic objects, and large language models to create adaptive, non-linear interactions. Scenarios are randomized to expose trainees to a wide range of communication patterns and biases, enabling repeatable yet varied training experiences.
+To tackle this, we developed immersive, data-driven training environments that simulate realistic emergency scenarios. These simulations combine 360° video, interactive avatars, dynamic objects, and large language models to create adaptive, non-linear interactions. Scenarios are randomized to expose trainees to a wide range of communication patterns and biases, enabling repeatable yet varied training experiences, so the research can study how assumptions shape trainees' decisions.
 
 I led the technical coordination of the 10-person cross-functional team, setting up a Scrum-based workflow across development, content and research.
 
 The system is designed not only for realism, but for measurable outcomes: user behavior, decisions, and communication patterns can be analyzed to improve intercultural competence and support evidence-based training design.
+
+Read more about [IKRD](https://akkon-hochschule.de/kompetenzen-rettungsdienst/) on the Akkon Hochschule website (in German).
