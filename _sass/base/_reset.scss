@@ -7,6 +7,9 @@
 }
 
 html {
+  // Always keep space for the scrollbar, so the header and content don't
+  // shift sideways between short pages (no scrollbar) and long ones.
+  scrollbar-gutter: stable;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
