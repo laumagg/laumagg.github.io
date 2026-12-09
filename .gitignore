@@ -15,3 +15,5 @@ WEBSITE_PLAN.md
 AUDIT.md
 CONTENT_TODO.md
 content-proposals/
+# Python cache (scripts/)
+__pycache__/
