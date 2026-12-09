@@ -31,10 +31,9 @@
   {%- else -%}{%- assign theme = "secondary" -%}
 {%- endcase %}
 <body id="top" class="page page--{{ page.layout }} theme--{{ theme }}" data-new-tab-label="{{ t.links.new_tab }}">
-  <a class="skip-link" href="#main">{{ t.nav.skip }}</a>
   {% include site-header.html %}
 
-  <main id="main" class="page__main">
+  <main class="page__main">
     {{ content }}
   </main>
 
