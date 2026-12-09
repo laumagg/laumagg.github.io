@@ -8,7 +8,7 @@ ref: aedw
 category: art
 order: 20
 card:
-  image: /uploads/headers/aedw2.png
+  image: /uploads/headers/aedw2.jpg
   role-tag: Developer
 # Detail block: values approved by Laura (content-proposals/aedw.md, 2026-12-08)
 detail:
@@ -17,7 +17,7 @@ detail:
 title: Am Ende <br>der Welt
 description: An artistic, co-located multiplayer mixed-reality mini opera that blends the real and the virtual world.
 event: XR Art & Networking Event 2023
-image: /uploads/headers/aedw2.png
+image: /uploads/headers/aedw2.jpg
 year: 2023
 location: Berlin, Germany
 platform: Meta Quest 2, Meta Quest Pro

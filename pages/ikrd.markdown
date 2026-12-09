@@ -9,7 +9,7 @@ category: work
 order: 30
 flagship: true
 card:
-  image: /uploads/cuts/ikrd-thumb.png
+  image: /uploads/cuts/ikrd-thumb.jpg
   outcome:
   role-tag: Technical lead
 # Detail block: values approved by Laura (content-proposals/ikrd.md, 2026-12-08)
@@ -21,7 +21,7 @@ detail:
 title: IKRD
 subtitle: Interkulturelle Kompetenzen im Rettungsdienst
 description: Research project exploring how VR-based training can help paramedics navigate cultural and language barriers in emergency care.
-image: /uploads/headers/ikrd.png
+image: /uploads/headers/ikrd.jpg
 year: 2024–2026
 location: Berlin, Germany
 platform: Meta Quest 3

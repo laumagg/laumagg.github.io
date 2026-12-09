@@ -8,7 +8,7 @@ ref: transient-exposure
 category: art
 order: 40
 card:
-  image: /uploads/cuts/2-drum-te-cut.png
+  image: /uploads/cuts/2-drum-te-cut.jpg
   role-tag: Developer
 # Detail block: values approved by Laura (content-proposals/transient-exposure.md, 2026-12-08)
 detail:
@@ -16,7 +16,7 @@ detail:
 
 title: Transient Exposure
 description: An artistic mixed-reality installation combining physical artifacts, digital augmentation, and spatial sound to explore archival dance material.
-image: /uploads/headers/transient.png
+image: /uploads/headers/transient.jpg
 year: 2021
 event: Extended Reality – Code and Materiality in Art and Culture
 location: Berlin, Germany

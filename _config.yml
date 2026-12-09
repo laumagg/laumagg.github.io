@@ -76,3 +76,5 @@ exclude:
   - WEBSITE_PLAN.md
   - CONTENT_TODO.md
   - content-proposals/
+  # Maintenance scripts (run locally, not part of the site)
+  - scripts/

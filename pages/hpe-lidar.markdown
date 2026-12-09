@@ -9,7 +9,7 @@ category: lab
 order: 10
 card:
   title: LiDAR Pose Tracking
-  image: /uploads/cuts/master_thesis.png
+  image: /uploads/cuts/master_thesis.jpg
   role-tag: Master's thesis
 # Detail block: values approved by Laura (content-proposals/hpe-lidar.md, 2026-12-08)
 detail:
@@ -18,7 +18,7 @@ detail:
 
 title: Master's Thesis
 description: Low-Latency Multi-User Pose Tracking in Audience-Driven 180° Projection under Dynamic Lighting
-image: /uploads/headers/hpe.png
+image: /uploads/headers/hpe.jpg
 year: 2026
 event: Master's Thesis
 location: Berlin, Germany

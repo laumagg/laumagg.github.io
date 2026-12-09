@@ -38,6 +38,7 @@ assets/
   favicon/             Favicons
 pages/                 Project pages, the Work/Lab/Art index pages, About, Contact
 uploads/               Images: headers/ (hero images), cuts/ (card thumbnails), one folder per project gallery
+scripts/               optimize-images.py: shrinks oversized images (not published)
 main.markdown          Home page
 404.md                 Not-found page
 ```
@@ -196,6 +197,7 @@ location:
 2. Set `permalink: /projects/<slug>/`, `ref: <slug>`, `category`, `order` and the card image. Add `flagship: true` only if it should be listed first on its Work/Lab/Art page.
 3. Put the header image in `uploads/headers/`, the thumbnail in `uploads/cuts/`, and gallery images in `uploads/<slug>/`.
 4. Write the page text below the front matter.
+5. Run `python scripts/optimize-images.py` to see which new images are too big, then `python scripts/optimize-images.py --apply` to shrink them (needs ffmpeg). Heroes end up at most 2560 px wide, other images at most 1920 px; PNGs without transparency become JPEGs and the references in `pages/` are updated.
 
 ## PROTECTED: the project hero
 
