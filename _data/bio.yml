@@ -2,7 +2,7 @@
 # Text fields sit under the language code (en), the key the layouts read.
 
 photo:
-  src: /uploads/cuts/selfie_nobkg.png
+  src: /uploads/cuts/selfie_nobkg.webp
   alt:
     en: Laura Amaro
 
