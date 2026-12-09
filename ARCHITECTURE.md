@@ -64,6 +64,7 @@ Each include starts with a comment block describing its parameters and usage.
 | `site-header.html` | – | base |
 | `site-footer.html` | – | base |
 | `hreflang.html` | – | base (`<head>`) |
+| `logo.html` | – | site-header. Inline SVG of the favicon shape, coloured by CSS (`currentColor`) |
 | `lang-switch.html` | – | site-header |
 | `page-url.html` | `ref`, `lang` (optional); sets `page_url` | header, home, anywhere a page is linked by ref |
 | `social-links.html` | `modifier` (optional) | contact |
@@ -102,7 +103,7 @@ Each include starts with a comment block describing its parameters and usage.
 ### Fonts
 
 Self-hosted in `assets/fonts/` (Latin subset, enough for English and Spanish), so no request goes to Google. Both are under the SIL Open Font License. Same pairing as the old site.
-- **Bruno Ace:** h1 and h2 in the main accent colour, and the "Laura Amaro" wordmark (also in the accent colour) (`--font-display`, `--font-wordmark`)
+- **Bruno Ace:** h1, h2 and the 404 number, in the main accent colour (`--font-display`)
 - **Hind Vadodara:** body text in light (300), plus h3/h4 and small titles in medium (`--font-body`). One file per weight: 300, 400, 500, 600
 
 ## Scripts

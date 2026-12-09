@@ -26,13 +26,11 @@
   min-height: var(--header-height);
 }
 
-// The old site's heading font, kept as a small personal signature.
+// The logo links home. Its colour comes from here (the SVG uses currentColor).
 .site-header__logo {
-  color: var(--color-accent);  // like every other display-font title
-  font-family: var(--font-wordmark);
-  font-size: var(--step-0);
-  text-decoration: none;
-  white-space: nowrap;
+  display: block;
+  color: var(--color-accent);
+  line-height: 0;  // no gap under the inline SVG
 }
 
 // Hamburger button, mobile only.

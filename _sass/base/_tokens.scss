@@ -45,7 +45,6 @@ $bp-lg: 64rem;   // ~1024px: wide layouts (two-column hero, About grid)
   // Type ------------------------------------------------------------------
   --font-display: "Bruno Ace", system-ui, sans-serif;  // h1 and h2, as on the old site
   --font-body: "Hind Vadodara", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-wordmark: var(--font-display);  // the "Laura Amaro" name in the header
 
   // Fluid type scale: each step grows with the viewport between 320px and 1280px.
   --step--1: clamp(0.84rem, 0.82rem + 0.1vw, 0.9rem);
@@ -88,6 +87,7 @@ $bp-lg: 64rem;   // ~1024px: wide layouts (two-column hero, About grid)
   --container-narrow: 46rem;
   --gutter: clamp(1.25rem, 0.5rem + 3.5vw, 3rem);
   --header-height: 3.25rem;
+  --logo-size: 1.75rem;  // header logo, fits the header height with room to spare
   --card-ratio-wide: 16 / 10;
   --photo-ratio: 4 / 5;
   --video-ratio: 16 / 9;

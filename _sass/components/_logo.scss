@@ -1,0 +1,7 @@
+// Site logo (logo.html): a square of fixed size; the colour comes from the parent.
+
+.logo {
+  display: block;
+  width: var(--logo-size);
+  height: var(--logo-size);
+}
