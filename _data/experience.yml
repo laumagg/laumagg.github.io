@@ -24,7 +24,7 @@
       - "Lead two XR simulation and training products: an AI-driven helicopter rescue simulator and immersive tactical training for the military."
       - "Own the product vision, roadmap and backlog for a team of 5–6 developers and a Scrum Master."
     es:
-  related_projects: []
+  related_projects: [sara-rescue, ivictrix-vr]
 
 - start: "2023-09"
   end: "2026-08"
