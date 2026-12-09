@@ -1,10 +1,6 @@
 # UI strings in English. Layouts and includes read them as
-# site.data.i18n[page.lang].<group>.<key>. es.yml must have the same keys.
+# site.data.i18n[page.lang].<group>.<key>.
 # Page content (project texts, bio) does not belong here.
-
-lang:
-  name: English
-  switch_label: Language
 
 nav:
   label: Main

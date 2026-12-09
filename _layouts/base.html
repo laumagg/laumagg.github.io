@@ -11,7 +11,6 @@
   {%- comment -%} Opt in to page transitions (wipe styles in _sass/base/_motion.scss). Inline so Chrome sees it before the stylesheet arrives; in the stylesheet alone the transition is often skipped. {%- endcomment %}
   <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
   {% seo %}
-  {%- include hreflang.html %}
 
   <link rel="preload" href="{{ '/assets/fonts/hind-vadodara-300-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{{ '/assets/fonts/bruno-ace-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>

@@ -6,10 +6,8 @@
   institution: HTW Berlin
   degree:
     en: MSc Applied Computer Science, focus on Visual Computing
-    es:
   thesis:
     en: Evaluation of single-LiDAR-based human pose estimation algorithms for audience-driven immersive environments
-    es:
   related_project: hpe-lidar
 
 - start: "2019-10"
@@ -17,8 +15,6 @@
   institution: HTW Berlin
   degree:
     en: BSc Environmental Computer Science
-    es:
   thesis:
     en: AR Air, an interactive AR display of Berlin's air quality data
-    es:
   related_project: arluft

@@ -1,29 +1,26 @@
 # Work branch of the history graph on /about/, newest first.
 #   start, end         "YYYY-MM". An empty end means the current role.
-#   role, location     per language (en / es)
-#   summary            per language, one list item per line on the page
+#   role, location     under `en`
+#   summary            under `en`, one list item per line on the page
 #   related_projects   refs of project pages (the `ref` in their front matter)
 #
 # Source: the 2026 CV (AUDIT.md section 6). Wording approved by Laura on
 # 2026-12-09 (content-proposals/about.md): Indra, HHI, the freelance entry
 # and one role title rewritten; ZAUBAR and HTW bullets kept as in the CV.
 # The current role is written without "I" in the present ("Lead…"), past
-# roles in the past ("Led…"). Spanish (es) is filled in Phase 4.
+# roles in the past ("Led…").
 
 - start: "2026-09"
   end:
   organisation: Indra (Defense, Centre of Excellence León)
   location:
     en: León, Spain
-    es: León, España
   role:
     en: Product Owner / Senior Engineer
-    es:
   summary:
     en:
       - "Lead two XR simulation and training products: an AI-driven helicopter rescue simulator and immersive tactical training for the military."
       - "Own the product vision, roadmap and backlog for a team of 5–6 developers and a Scrum Master."
-    es:
   related_projects: [sara-rescue, ivictrix-vr]
 
 - start: "2023-09"
@@ -31,17 +28,14 @@
   organisation: Fraunhofer Heinrich Hertz Institute (HHI)
   location:
     en: Berlin, Germany
-    es: Berlín, Alemania
   role:
     en: Graduate Research Assistant (Software Engineer)
-    es:
   summary:
     en:
       - "Led the technical coordination of a 10-person cross-functional team building a two-phase VR training for paramedics, and set up its Scrum workflow (Unreal, C++, Unity, C#, Python, Web)"
       - "Co-developed three VR simulation systems for enterprise clients, now in active use at public centers (Unity, C#)"
       - "Designed and built a real-time multi-user tracking pipeline for the TiME Lab, from camera and LiDAR capture to the stream into Unity and Unreal (Python, C++, DepthAI)"
       - "Organised the technical side of TiME Hack, a 30-participant hackathon built on the tracking pipeline, and coordinated the Girls' Day programme for students"
-    es:
   related_projects: [ikrd, time-lab-interactive]
 
 - start: "2024-06"
@@ -49,14 +43,11 @@
   organisation: Self-employed
   location:
     en: Berlin, Germany
-    es: Berlín, Alemania
   role:
     en: Freelance XR Developer
-    es:
   summary:
     en:
       - "Led development and advised the artist collective on the technology for CPR, an interactive MR dance installation for HoloLens 2, performed three times for 80 audience members (Unity, MRTK, Netcode, C#)"
-    es:
   related_projects: [cpr]
 
 - start: "2023-07"
@@ -64,14 +55,11 @@
   organisation: ZAUBAR UG
   location:
     en: Berlin, Germany
-    es: Berlín, Alemania
   role:
     en: Augmented Reality Developer
-    es:
   summary:
     en:
       - "Contributed to the development of an AR minigame for Android and iOS and internal custom packages (Unity, C#)"
-    es:
   related_projects: []
 
 - start: "2022-12"
@@ -79,14 +67,11 @@
   organisation: HTW Berlin
   location:
     en: Berlin, Germany
-    es: Berlín, Alemania
   role:
     en: Graduate Research Assistant (Software Developer)
-    es:
   summary:
     en:
       - "Co-developed Am Ende der Welt, a multi-player MR application for Meta Quest 2, presented at two public exhibitions (Unity, Netcode, C#)"
-    es:
   related_projects: [aedw]
 
 - start: "2020-10"
@@ -94,13 +79,10 @@
   organisation: HTW Berlin
   location:
     en: Berlin, Germany
-    es: Berlín, Alemania
   role:
     en: Student Research Assistant (incl. internship)
-    es:
   summary:
     en:
       - "Co-developed XBPMMM, a multi-player VR application for Meta Quest 2, presented at multiple venues (Unity, C#)"
       - "Co-developed Transient Exposure, a MR installation for HoloLens 2, presented at a public exhibition (Unity, C#)"
-    es:
   related_projects: [xbpmmm, transient-exposure]

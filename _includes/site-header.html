@@ -1,5 +1,5 @@
 {% comment %}
-  site-header: logo, main navigation and the language switcher. Behaviour
+  site-header: logo and main navigation. Behaviour
   lives in assets/js/nav-menu.js and header-autohide.js.
 
   Parameters: none (reads _data/navigation.yml and the page's lang).
@@ -29,7 +29,6 @@
         </li>
         {%- endfor %}
       </ul>
-      {% include lang-switch.html %}
     </nav>
   </div>
 </header>
