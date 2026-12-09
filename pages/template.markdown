@@ -22,8 +22,8 @@ detail:
   result: Won first prize           # lab only
 title: Title
 subtitle: subtitle
-intro: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-header-image: /uploads/headers/cpr_1.jpg
+description: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+image: /uploads/headers/cpr_1.jpg
 year: 2026
 event: event name
 location: city, country

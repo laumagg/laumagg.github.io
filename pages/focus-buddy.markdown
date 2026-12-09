@@ -16,8 +16,8 @@ detail:
   result:
 
 title: Focus Buddy
-intro: An immersive mixed-reality productivity app that helps people with ADHD stay focused on a task.
-header-image: /uploads/headers/focusb.jpg
+description: An immersive mixed-reality productivity app that helps people with ADHD stay focused on a task.
+image: /uploads/headers/focusb.jpg
 year: 2024
 event: XR Creator Con (XRCC) 2024, Utility & Design Track
 location: Berlin, Germany

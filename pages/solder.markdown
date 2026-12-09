@@ -16,8 +16,8 @@ detail:
   result: 2nd place, XRCC Education Track
 
 title: SolderSense
-intro: A tutorial-based mixed-reality learning experience for practicing soldering fundamentals using a stylus-mapped virtual soldering iron.
-header-image: /uploads/headers/xrcc1.jpeg
+description: A tutorial-based mixed-reality learning experience for practicing soldering fundamentals using a stylus-mapped virtual soldering iron.
+image: /uploads/headers/xrcc1.jpeg
 year: 2025
 event: XRCC – Education Track by Meta and Logitech
 location: Berlin, Germany

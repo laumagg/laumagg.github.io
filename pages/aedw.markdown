@@ -15,9 +15,9 @@ detail:
   my-role: Developer (XR_Unites)
 
 title: Am Ende <br>der Welt
-intro: An artistic, co-located multiplayer mixed-reality mini opera that blends the real and the virtual world.
+description: An artistic, co-located multiplayer mixed-reality mini opera that blends the real and the virtual world.
 event: XR Art & Networking Event 2023
-header-image: /uploads/headers/aedw2.png
+image: /uploads/headers/aedw2.png
 year: 2023
 location: Berlin, Germany
 platform: Meta Quest 2, Meta Quest Pro

@@ -15,8 +15,8 @@ detail:
   my-role: Developer (XR_Unites)
 
 title: Transient Exposure
-intro: An artistic mixed-reality installation combining physical artifacts, digital augmentation, and spatial sound to explore archival dance material.
-header-image: /uploads/headers/transient.png
+description: An artistic mixed-reality installation combining physical artifacts, digital augmentation, and spatial sound to explore archival dance material.
+image: /uploads/headers/transient.png
 year: 2021
 event: Extended Reality – Code and Materiality in Art and Culture
 location: Berlin, Germany

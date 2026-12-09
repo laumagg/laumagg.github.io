@@ -16,8 +16,8 @@ detail:
 
 title: XBPMMM
 subtitle: A Travelogue of Morphing Bodies
-intro: An artistic and transgressive multiplayer virtual reality experience exploring embodied interaction, body politics, and performative transformation.
-header-image: /uploads/headers/xbpmmm.jpg
+description: An artistic and transgressive multiplayer virtual reality experience exploring embodied interaction, body politics, and performative transformation.
+image: /uploads/headers/xbpmmm.jpg
 year: 2023
 event: HAU – Hebbel am Ufer / Athens Digital Arts Festival (ADAF) 2023
 location: Berlin, Germany / Athens, Greece

@@ -18,8 +18,8 @@ detail:
 
 title: iVictrix XR
 subtitle: Multi-scenario VR tactical training simulator
-intro: A VR simulator where security and defense personnel train operational scenarios with replicas of real weapons, while an instructor controls the exercise live.
-header-image: /uploads/headers/victrix.jpg
+description: A VR simulator where security and defense personnel train operational scenarios with replicas of real weapons, while an instructor controls the exercise live.
+image: /uploads/headers/victrix.jpg
 year: 2026
 location: León, Spain
 platform: Pico XR, replica weapons, Jetson

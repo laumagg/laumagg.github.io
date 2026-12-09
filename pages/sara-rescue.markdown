@@ -18,8 +18,8 @@ detail:
 
 title: SARA – Pilot
 subtitle: AI Helicopter Rescue Simulator (MVP)
-intro: A VR simulator where a trainee winch operator works with an AI helicopter pilot by voice to carry out a sea rescue.
-header-image: /uploads/headers/nh90.jpg
+description: A VR simulator where a trainee winch operator works with an AI helicopter pilot by voice to carry out a sea rescue.
+image: /uploads/headers/nh90.jpg
 year: 2026
 location: León, Spain
 platform: Pico XR, motion platform

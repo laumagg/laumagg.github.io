@@ -20,8 +20,8 @@ detail:
 
 title: Interactive<br>
   TiME Lab
-intro: A framework for co-located, multiplayer interactive experiences using real-time positional and pose tracking.
-header-image: /uploads/headers/timelab.jpg
+description: A framework for co-located, multiplayer interactive experiences using real-time positional and pose tracking.
+image: /uploads/headers/timelab.jpg
 year: 2025–2026
 location: Berlin, Germany
 platform: Linux (TiME Lab infrastructure)

@@ -16,8 +16,8 @@ detail:
   result:
 
 title: Super <br>Smash Trash
-intro: A mixed-reality game created during MIT Reality Hack 2024 to visualize personal waste production and its collective impact.
-header-image: /uploads/headers/smashtrash-thumb.jpg
+description: A mixed-reality game created during MIT Reality Hack 2024 to visualize personal waste production and its collective impact.
+image: /uploads/headers/smashtrash-thumb.jpg
 year: 2024
 event: MIT Reality Hack 2024 (Living Harmony Track)
 location: Boston, USA

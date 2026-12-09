@@ -4,10 +4,12 @@
   (AUDIT.md section 3): same id, class and markup. Do not restyle it.
 
   The inline style is the one documented exception to the "no inline styles"
-  rule: the image comes from each page's `header-image` front matter.
+  rule: the image comes from each page's `image` front matter (renamed
+  from `header-image` on 2026-12-09 so jekyll-seo-tag also uses it as the
+  preview image; the output is unchanged).
 
-  Parameters: none (reads page.header-image).
+  Parameters: none (reads page.image).
   Usage: {% include project-hero.html %}  (only in _layouts/project.html)
 {% endcomment %}
-<div id="project-hero" class="project-hero-image" style="background-image: url('{{ page.header-image | relative_url }}');">
+<div id="project-hero" class="project-hero-image" style="background-image: url('{{ page.image | relative_url }}');">
 </div>

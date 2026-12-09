@@ -30,11 +30,14 @@
 
 # Build settings
 title: Laura Amaro
+# Default description for search results and link previews (the home page's
+# positioning line). Pages with their own `description` override it.
+description: XR Engineer & Product Owner at Indra, building immersive training systems that prepare people for situations too dangerous to rehearse in real life.
 baseurl: "" # leave blank if deploying to root on GitHub Pages
-url: "https://laumagg.github.io"
+url: "https://lauraamaro.eu"  # the custom domain (CNAME)
 plugins:
-  - jekyll-feed
   - jekyll-seo-tag
+  - jekyll-sitemap   # sitemap.xml and robots.txt
 kramdown:
   syntax_highlighter: rouge
   input: GFM
@@ -43,18 +46,18 @@ kramdown:
 sass:
   style: compressed
 
-# Languages of the site. Every page sets `lang` (en | es) and `ref` in its
-# front matter; see ARCHITECTURE.md, "How i18n works".
-languages: ["en", "es"]
+# The site is English only (Laura, 2026-12-09). Every page still sets `lang`
+# and `ref`; layouts read UI strings from _data/i18n/<lang>.yml.
 default_lang: en
 
 # jekyll-seo-tag builds og:locale from page.lang ("en"), but Open Graph wants
-# the region form ("en_US"). Spanish pages override this with es_ES.
+# the region form ("en_US").
 defaults:
   - scope:
       path: ""
     values:
       locale: en_US
+      image: /assets/images/og-default.png   # link preview; project pages use their hero image
 # Files Jekyll must not build or publish.
 # In Jekyll 3.x this list *replaces* Jekyll's built-in defaults instead of
 # adding to them, so the defaults (Gemfile, vendor/, ...) are repeated here.

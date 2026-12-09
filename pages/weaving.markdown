@@ -18,8 +18,8 @@ detail:
 
 title: Weaving Dreams
 subtitle: Learning About Pua Kumbu
-intro: An augmented reality learning game introducing the cultural significance of Pua Kumbu weaving from the perspective of the indigenous Iban community.
-header-image: /uploads/headers/weaving.jpg
+description: An augmented reality learning game introducing the cultural significance of Pua Kumbu weaving from the perspective of the indigenous Iban community.
+image: /uploads/headers/weaving.jpg
 year: 2023
 event: DIKE 2023 Summer School
 location: Kuching, Malaysia

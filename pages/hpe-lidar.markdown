@@ -17,8 +17,8 @@ detail:
   result: Pipeline deployment in the TiME Lab
 
 title: Master's Thesis
-intro: Low-Latency Multi-User Pose Tracking in Audience-Driven 180° Projection under Dynamic Lighting
-header-image: /uploads/headers/hpe.png
+description: Low-Latency Multi-User Pose Tracking in Audience-Driven 180° Projection under Dynamic Lighting
+image: /uploads/headers/hpe.png
 year: 2026
 event: Master's Thesis
 location: Berlin, Germany

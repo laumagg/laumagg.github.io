@@ -15,10 +15,9 @@ Status: **Phase 2 of the redesign** (design system, layouts and components in pl
 ## Folder structure
 
 ```
-_config.yml            Site settings, languages, exclude list
+_config.yml            Site settings, default language, exclude list
 _data/
   i18n/en.yml          UI strings (labels, buttons), English
-  i18n/es.yml          Same keys, Spanish
   navigation.yml       Main navigation (Work, Art, Lab, About, Contact)
   social-media.yml     LinkedIn (contact page)
   bio.yml              About: bio paragraphs and photo
@@ -63,9 +62,7 @@ Each include starts with a comment block describing its parameters and usage.
 |---|---|---|
 | `site-header.html` | – | base |
 | `site-footer.html` | – | base |
-| `hreflang.html` | – | base (`<head>`) |
 | `logo.html` | – | site-header. Inline SVG of the favicon shape, coloured by CSS (`currentColor`) |
-| `lang-switch.html` | – | site-header |
 | `page-url.html` | `ref`, `lang` (optional); sets `page_url` | header, home, anywhere a page is linked by ref |
 | `social-links.html` | `modifier` (optional) | contact |
 | `project-hero.html` | – | project. **PROTECTED** |
@@ -102,7 +99,7 @@ Each include starts with a comment block describing its parameters and usage.
 
 ### Fonts
 
-Self-hosted in `assets/fonts/` (Latin subset, enough for English and Spanish), so no request goes to Google. Both are under the SIL Open Font License. Same pairing as the old site.
+Self-hosted in `assets/fonts/` (Latin subset), so no request goes to Google. Both are under the SIL Open Font License. Same pairing as the old site.
 - **Bruno Ace:** h1, h2 and the 404 number, in the main accent colour (`--font-display`)
 - **Hind Vadodara:** body text in light (300), plus h3/h4 and small titles in medium (`--font-body`). One file per weight: 300, 400, 500, 600
 
@@ -127,8 +124,8 @@ Every project page in `pages/` has these fields. `pages/template.markdown` (unpu
 | Field | Meaning |
 |---|---|
 | `layout`, `permalink` | always `project`, and `/projects/<slug>/` |
-| `lang` | `en` or `es` |
-| `ref` | id shared by the EN and ES version of the same page, e.g. `ikrd` |
+| `lang` | always `en` (the site is English only) |
+| `ref` | the page's id, e.g. `ikrd`; links between pages and the About history use it |
 | `category` | `work`, `lab` or `art`: decides the index page and detail-block variant |
 | `order` | position on the index page; lower comes first. Steps of 10 leave room for new pages |
 | `flagship` | `true` to list the project first on its Work/Lab/Art page; leave it out otherwise |
@@ -136,8 +133,8 @@ Every project page in `pages/` has these fields. `pages/template.markdown` (unpu
 | `card.orientation` | optional, `vertical` for portrait thumbnails |
 | `card.title` | optional shorter or different name for the project lists; defaults to `title` |
 | `card.role-tag` | optional role label shown next to the year in the project lists |
-| `title`, `subtitle`, `intro` | page heading; `intro` is also the card's one-line description |
-| `header-image` | image of the protected hero (see below) |
+| `title`, `subtitle`, `description` | page heading; `description` is the one-line intro under it, and also the page's description for search engines and link previews |
+| `image` | image of the protected hero (see below), also used as the link-preview image |
 | `year`, `event`, `location`, `platform`, `tech`, `team` | existing details |
 | `detail.*` | extra detail-block values, see below |
 | `gallery-media-path` | folder whose images make the gallery |
@@ -163,30 +160,35 @@ Other pages have `lang` and `ref` too:
 
 ### Data files
 
-Lists on the About page come from `_data/` and are rendered with loops. Text that changes per language is written as:
+Lists on the About page come from `_data/` and are rendered with loops. Text fields sit under the language code, which is what the layouts read:
 
 ```yaml
 location:
   en: Berlin, Germany
-  es: Berlín, Alemania
 ```
 
 - `experience.yml` and `education.yml`: newest first, dates as `"YYYY-MM"`, empty `end` = current. `related_projects` / `related_project` use page `ref`s.
 - `stack.yml`: groups, each with `tools`; `primary: true` marks core tools.
 - `bio.yml`: one list item per paragraph.
 
-## How i18n works
+## How UI strings work
 
-- **Approach:** no plugin (GitHub Pages doesn't allow `jekyll-polyglot`). English pages live at their normal URLs, Spanish pages under `/es/`.
-- Each page sets `lang` and `ref`. The EN and ES versions of a page share the same `ref`; the language switcher and `hreflang` links find the other version with `site.pages | where: "ref", page.ref` (`lang-switch.html`, `hreflang.html`). The switcher stays hidden until a Spanish page exists.
-- `_config.yml` lists `languages` and `default_lang`, and sets `locale: en_US` for Open Graph. Spanish pages set `locale: es_ES`. *(Phase 4)*
-- UI text is never written into layouts. It is read from `site.data.i18n[page.lang]`, e.g. `{{ site.data.i18n[page.lang].nav.about }}`.
+- The site is **English only** (Laura, 2026-12-09; the Spanish version was dropped).
+- UI text is never written into layouts. It is read from `site.data.i18n[page.lang]`, e.g. `{{ site.data.i18n[page.lang].nav.about }}`, so all labels live in one file, `_data/i18n/en.yml`.
+- Each page sets `lang: en` and a `ref`. `page-url.html` finds a page's URL by its `ref`, so links don't break when a permalink changes.
+- `_config.yml` sets `default_lang: en` and `locale: en_US` for Open Graph.
+
+## SEO
+
+- `jekyll-seo-tag` writes the `<title>`, description, canonical URL and Open Graph/Twitter tags from each page's front matter; `jekyll-sitemap` builds `sitemap.xml` and `robots.txt`. Both are on GitHub Pages' plugin list.
+- `url` in `_config.yml` is the real domain (`https://lauraamaro.eu`), so canonical links and preview images point there.
+- **Description:** each page's `description`. Pages without one use `description` in `_config.yml` (the home positioning line).
+- **Preview image:** each project page's `image` (its hero). Every other page uses `/assets/images/og-default.png` (1200×630: logo, name, positioning line), set in `_config.yml` → `defaults`.
 
 ### Add a UI string
 
 1. Add the key to `_data/i18n/en.yml` under the right group.
-2. Add the same key to `_data/i18n/es.yml`. Both files must always have the same keys.
-3. Use it in the layout or include: `{{ site.data.i18n[page.lang].<group>.<key> }}`.
+2. Use it in the layout or include: `{{ site.data.i18n[page.lang].<group>.<key> }}`.
 
 ### Add a project page
 
@@ -194,13 +196,12 @@ location:
 2. Set `permalink: /projects/<slug>/`, `ref: <slug>`, `category`, `order` and the card image. Add `flagship: true` only if it should be listed first on its Work/Lab/Art page.
 3. Put the header image in `uploads/headers/`, the thumbnail in `uploads/cuts/`, and gallery images in `uploads/<slug>/`.
 4. Write the page text below the front matter.
-5. *(Phase 4)* Add the Spanish version under `/es/projects/<slug>/` with the same `ref`.
 
 ## PROTECTED: the project hero
 
 `<div id="project-hero">` on project pages must look and behave exactly as on the old site (full details in `AUDIT.md` section 3). Where it lives:
 
-- **Markup:** `_includes/project-hero.html`. The image comes from each page's `header-image`. Its inline `style="background-image: …"` is the one allowed inline style.
+- **Markup:** `_includes/project-hero.html`. The image comes from each page's `image` (called `header-image` until 2026-12-09; renamed so jekyll-seo-tag uses it too, output unchanged). Its inline `style="background-image: …"` is the one allowed inline style.
 - **CSS:** `_sass/components/_project-hero.scss`, copied verbatim from the old site, including the parallax (`background-attachment: fixed`) and the override at ≤1400px. Its raw numbers are the one exception to the tokens rule.
 - **Placement:** in `_layouts/project.html`, directly after `#project-title-wrapper` and outside `.container`, so it stays full width.
 - **Related behaviour, also kept:** `assets/js/header-autohide.js` hides the header while `#project-title-wrapper` is less than 15% visible. Don't rename that id.

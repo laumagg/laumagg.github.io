@@ -16,8 +16,8 @@ detail:
 
 title: Choreographic
   Plant Room
-intro: An artistic, co-located, mixed reality experience linking live performance, spatial movement, and digital flora through augmented reality.
-header-image: /uploads/headers/cpr_1.jpg
+description: An artistic, co-located, mixed reality experience linking live performance, spatial movement, and digital flora through augmented reality.
+image: /uploads/headers/cpr_1.jpg
 year: 2024
 event: La Nuit des Idées and French Film Week, Institut Français Berlin
 location: Berlin, Germany
