@@ -15,9 +15,17 @@
   margin-bottom: var(--space-l);
 }
 
+// Stacked layout: centred and at most 80% wide, so it doesn't fill the
+// whole screen. Side by side with the text it fills its column.
 .about-intro__photo {
+  justify-self: center;
   width: 100%;
+  max-width: 80%;
   aspect-ratio: var(--photo-ratio);
   border-radius: var(--radius);
   object-fit: cover;
+
+  @media (min-width: $bp-lg) {
+    max-width: none;
+  }
 }
