@@ -34,7 +34,7 @@
     es: Lenguajes
   tools:
     - { name: C#, primary: true }
-    - { name: C++, primary: true }
+    - { name: C++, primary: false }
     - { name: Python, primary: true }
 
 - name:
@@ -61,7 +61,5 @@
     - { name: Blender, primary: false }
     - { name: Mapbox, primary: false }
     - { name: LLMs, primary: false }
-    - { name: Debugging, primary: false }
-    - { name: Refactoring, primary: false }
     - { name: Performance optimization, primary: false }
     - { name: FSMs, primary: false }

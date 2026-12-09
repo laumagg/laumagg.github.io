@@ -4,10 +4,11 @@
 #   summary            per language, one list item per line on the page
 #   related_projects   refs of project pages (the `ref` in their front matter)
 #
-# Source: the 2026 CV (AUDIT.md section 6), wording unchanged. The Indra
-# entry is not in the CV: Laura confirmed the start date and title
-# (2026-12-05); its summary comes from WEBSITE_PLAN.md.
-# Laura reviews and rewrites these in Phase 3. Spanish (es) is filled in Phase 4.
+# Source: the 2026 CV (AUDIT.md section 6). Wording approved by Laura on
+# 2026-12-09 (content-proposals/about.md): Indra, HHI, the freelance entry
+# and one role title rewritten; ZAUBAR and HTW bullets kept as in the CV.
+# The current role is written without "I" in the present ("Lead…"), past
+# roles in the past ("Led…"). Spanish (es) is filled in Phase 4.
 
 - start: "2026-09"
   end:
@@ -20,8 +21,8 @@
     es:
   summary:
     en:
-      - "Leads XR simulation and training products: an AI-driven helicopter rescue simulator and immersive tactical training for pairs."
-      - "Owns the vision, roadmap and backlog for a team of 5–6 developers plus a Scrum Master."
+      - "Lead two XR simulation and training products: an AI-driven helicopter rescue simulator and immersive tactical training for the military."
+      - "Own the product vision, roadmap and backlog for a team of 5–6 developers and a Scrum Master."
     es:
   related_projects: []
 
@@ -36,10 +37,10 @@
     es:
   summary:
     en:
-      - "Led technical coordination for a 10-person cross-functional team developing a two-phased VR training, implementing Scrum-based agile workflows (Unreal, C++, Unity, C#, Python, Web)"
-      - "Co-developed three VR simulation systems for enterprise clients, deployed and in active use across public centers (Unity, C#)"
-      - "Built a real-time multi-user tracking pipeline for immersive environments (Python, C++, DepthAI)"
-      - "Technical organizer of a 30-participant hackathon (TiME Hack) and coordinated the Girls' Day student program"
+      - "Led the technical coordination of a 10-person cross-functional team building a two-phase VR training for paramedics, and set up its Scrum workflow (Unreal, C++, Unity, C#, Python, Web)"
+      - "Co-developed three VR simulation systems for enterprise clients, now in active use at public centers (Unity, C#)"
+      - "Designed and built a real-time multi-user tracking pipeline for the TiME Lab, from camera and LiDAR capture to the stream into Unity and Unreal (Python, C++, DepthAI)"
+      - "Organised the technical side of TiME Hack, a 30-participant hackathon built on the tracking pipeline, and coordinated the Girls' Day programme for students"
     es:
   related_projects: [ikrd, time-lab-interactive]
 
@@ -54,7 +55,7 @@
     es:
   summary:
     en:
-      - "Lead Developer and technical advisor for CPR, an interactive MR dance installation for HoloLens 2, delivered across three performances to 80 audience members (Unity, MRTK, Netcode, C#)"
+      - "Led development and advised the artist collective on the technology for CPR, an interactive MR dance installation for HoloLens 2, performed three times for 80 audience members (Unity, MRTK, Netcode, C#)"
     es:
   related_projects: [cpr]
 
@@ -95,7 +96,7 @@
     en: Berlin, Germany
     es: Berlín, Alemania
   role:
-    en: Student Research Assistant including internship
+    en: Student Research Assistant (incl. internship)
     es:
   summary:
     en:

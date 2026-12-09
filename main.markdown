@@ -6,6 +6,6 @@ permalink: /
 
 # Home page texts: the title and the subtitle under it.
 hero:
-  tagline: XR Engineer & Product Owner.
-  positioning: I build and lead immersive training systems.
+  tagline: LAURA AMARO  
+  positioning: XR Engineer & Product Owner at Indra, building immersive training systems that prepare people for situations too dangerous to rehearse in real life.
 ---
