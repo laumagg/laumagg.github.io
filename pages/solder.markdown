@@ -44,12 +44,7 @@ gallery-alt:
   "winners": "Hackathon winners on stage at XR Creator Con, holding their certificates."
 
 video:
-  linkedin_embed: >
-    <iframe
-      src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7346911165240815617?compact=1"
-      frameborder="0"
-      allowfullscreen>
-    </iframe>
+  linkedin_url: https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7346911165240815617?compact=1
 ---
 
 SolderSense is a mixed-reality learning experience designed to teach the fundamentals of soldering through a guided, tutorial-based workflow. Users can practice essential techniques step by step in an immersive environment that blends real-world interaction with digital instruction.

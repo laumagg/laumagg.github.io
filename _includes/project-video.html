@@ -1,9 +1,10 @@
 {% comment %}
-  project-video: the page's video, from Vimeo, YouTube, a LinkedIn embed
-  or a local MP4 file.
+  project-video: the page's video, from Vimeo, YouTube, a LinkedIn post
+  or a local MP4 file. Every iframe gets the project title as its title,
+  so screen readers can name it.
 
   Parameters: none (reads page.video: vimeo_id + vimeo_hash, youtube_id,
-              linkedin_embed or mp4).
+              linkedin_url (the post's embed URL) or mp4).
   Usage: {% include project-video.html %}  (in _layouts/project.html)
 {% endcomment %}
 {%- if page.video -%}
@@ -17,8 +18,10 @@
   <iframe class="project-video__frame" title="{{ video_title }}"
           src="https://www.youtube-nocookie.com/embed/{{ page.video.youtube_id }}"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-  {%- elsif page.video.linkedin_embed %}
-  {{ page.video.linkedin_embed }}
+  {%- elsif page.video.linkedin_url %}
+  <iframe class="project-video__frame" title="{{ video_title }}"
+          src="{{ page.video.linkedin_url }}"
+          allowfullscreen loading="lazy"></iframe>
   {%- elsif page.video.mp4 %}
   <video class="project-video__frame" controls playsinline preload="metadata">
     <source src="{{ page.video.mp4 | relative_url }}" type="video/mp4">
