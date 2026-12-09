@@ -36,6 +36,17 @@
   resize: vertical;
 }
 
+// hCaptcha draws a fixed-width box (~303px) that can't stretch. On phones
+// it is centred under the fields; on wider screens it stays on the left.
+.contact-form__captcha {
+  justify-self: center;
+
+  @media (min-width: $bp-md) {
+    justify-self: start;
+  }
+}
+
+// Full width, like the fields above it.
 .contact-form__submit {
-  justify-self: start;
+  justify-self: stretch;
 }
