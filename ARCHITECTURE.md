@@ -116,6 +116,7 @@ Vanilla ES modules, no framework. `assets/js/main.js` imports and starts each on
 | `header-autohide.js` | **PROTECTED behaviour**: hides the header on project pages while the title block is out of view |
 | `reveal-on-scroll.js` | Blur-in (fade, rise, sharpen) of `.animate-on-view` elements: section titles, project names, blocks; off with reduced motion |
 | `external-links.js` | Links to other websites open in a new tab (`target="_blank"`, `rel="noopener noreferrer"`) with a hidden "(opens in a new tab)" for screen readers, from `links.new_tab` in the i18n files |
+| `back-to-top.js` | Hides the footer's "Back to top" link while the page fits on screen (re-checked on resize) |
 
 ## Content model
 
