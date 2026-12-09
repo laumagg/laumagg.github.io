@@ -3,6 +3,6 @@ layout: index
 lang: en
 ref: lab
 permalink: /lab/
-title: Lab
+title: LAB
 project_category: lab
 ---

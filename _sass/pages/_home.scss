@@ -1,25 +1,37 @@
 // Home: tagline, subtitle, then a word menu of huge links to every page.
+// Stacked on small screens; two columns (intro | menu) on wide ones.
 
 .home {
   padding-block: var(--space-2xl);
+
+  @media (min-width: $bp-lg) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-xl);
+    align-items: start;
+  }
 }
 
-.home__tagline {
-  font-size: var(--step-4);
+// On wide screens the intro stays in view while the menu column scrolls.
+.home__intro {
+  @media (min-width: $bp-lg) {
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-l));
+  }
 }
 
 // The positioning line is the subtitle.
 .home__positioning {
   max-width: var(--measure);
   margin-top: var(--space-s);
-  color: var(--color-ink);
-  font-size: var(--step-2);
-  font-weight: var(--weight-medium);
-  line-height: var(--leading-snug);
 }
 
 .word-menu {
   margin-top: var(--space-2xl);
+
+  @media (min-width: $bp-lg) {
+    margin-top: 0;
+  }
 }
 
 // Each word is a full-width row. On hover the colour fills the row from
@@ -40,6 +52,11 @@
   font-size: var(--step-6);
   line-height: var(--leading-display);
   transition: transform var(--duration-base) var(--ease-out);
+
+  // Half the width in two columns: one step smaller so "Contact" fits.
+  @media (min-width: $bp-lg) {
+    font-size: var(--step-5);
+  }
 
   .word-menu__link:hover & {
     transform: translateX(var(--space-s));

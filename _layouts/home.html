@@ -4,15 +4,17 @@ layout: base
 {% comment %}
   home: a minimal word menu. The tagline and the subtitle (positioning)
   from the page's front matter, then big links to every main page, in the
-  order of _data/navigation.yml. Project pages (Work, Lab, Art) show how
+  order of _data/navigation.yml. On wide screens the two sit side by side. Project pages (Work, Lab, Art) show how
   many projects they hold.
 {% endcomment %}
 {%- assign t = site.data.i18n[page.lang] -%}
 {%- assign nav_items = site.data.navigation.main -%}
 
 <section class="home container">
-  <h1 class="home__tagline">{{ page.hero.tagline }}</h1>
-  <p class="home__positioning">{{ page.hero.positioning }}</p>
+  <div class="home__intro">
+    <h3 class="home__tagline">{{ page.hero.tagline }}</h3>
+    <p class="home__positioning">{{ page.hero.positioning }}</p>
+  </div>
 
   <nav class="word-menu" aria-label="{{ t.home.menu }}">
     <ol class="word-menu__list">
